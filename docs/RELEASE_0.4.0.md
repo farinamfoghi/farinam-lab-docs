@@ -11,7 +11,7 @@
 ## Compatibility
 
 The default `interactive=False` preserves the previous static workflow and original return types.
-The existing 0.3.2 release remains available via `pip install farinam-lab==0.3.2`. Plotly stays optional and lazily loaded.
+At the time of this historical release, 0.3.2 was available on PyPI. Use the current release for new installations. Plotly stays optional and lazily loaded.
 
 ## Limits
 

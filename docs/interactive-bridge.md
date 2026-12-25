@@ -88,12 +88,9 @@ colorscales use a bounded, content-aware cache, including custom palettes.
 ## Version compatibility
 
 ```bash
-# Version 4, with all static version 3 functionality retained:
+# Latest compatible release, with the established static API:
 python -m pip install -U "farinam-lab[plotly]"
 
-# Exact previous release:
-python -m pip install "farinam-lab==0.3.2"
 ```
 
-Use separate virtual environments for simultaneous installations of different
-versions because both export the same Python module, `farinam_lab`.
+Restart the notebook kernel after upgrading. Historical MIT copies retain their original license; retired PyPI releases are not installation targets.

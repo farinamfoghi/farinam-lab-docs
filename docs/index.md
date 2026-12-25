@@ -1,13 +1,13 @@
 # Farinam Lab
 
-> This is the public documentation and example repository for Farinam Lab. The current public Python release is 0.4.2. The upcoming proprietary free-use edition is still undergoing compatibility testing.
+> This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
 
 
 **Start here:** [Visual Step-by-Step Tutorial (English)](TUTORIAL.md) · [آموزش تصویری قدم‌به‌قدم (فارسی)](TUTORIAL.fa.md)
 
 **Helper functions:** [Visual guide (English)](HELPERS.md) · [تمام توابع کمکی، آموزش تصویری (فارسی)](HELPERS.fa.md)
 
-[Official project identity and attribution](BRAND.md)
+[Official project identity and attribution](BRAND.md) · [Software license](SOFTWARE-LICENSE.md)
 
 ## A familiar plotting API, more informative charts.
 

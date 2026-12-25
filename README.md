@@ -1,6 +1,6 @@
 # Farinam Lab
 
-> This is the public documentation and example repository for Farinam Lab. The current public Python release is 0.4.2. The upcoming proprietary free-use edition is still undergoing compatibility testing.
+> This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
 
 
 **From exploratory plots to publication-ready insights — one native chart at a time.**
@@ -13,7 +13,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/farinam-lab)](https://pypi.org/project/farinam-lab/)
 [![Python](https://img.shields.io/pypi/pyversions/farinam-lab)](https://pypi.org/project/farinam-lab/)
-[![License](https://img.shields.io/badge/license-MIT%20%2B%20OFL--1.1-blue)](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/LICENSE)
+[![Software license](https://img.shields.io/badge/license-Farinam%20Lab%20Free--Use-blue)](docs/SOFTWARE-LICENSE.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb)
 
 Keep your existing Seaborn, Matplotlib, Pandas and Plotly workflow. Import once, draw normally, then call `chart.fl.setup()`. Static charts stay native. Interactive conversion is opt-in.
@@ -31,7 +31,7 @@ python -m pip install -U farinam-lab
 python -m pip install -U "farinam-lab[plotly,stats,rtl]"
 ```
 
-Python 3.10+. In a notebook use `%pip install -U farinam-lab`, then restart the kernel if the package was previously imported. The distribution is `farinam-lab`; the Python import is `farinam_lab`. Previous releases remain available, including `farinam-lab==0.3.2` and `farinam-lab==0.4.1`; use separate environments for simultaneous versions.
+Python 3.10+. In a notebook use `%pip install -U farinam-lab`, then restart the kernel if the package was previously imported. The distribution is `farinam-lab`; the Python import is `farinam_lab`. Use a supported CPython 3.10–3.14 environment and upgrade with `python -m pip install -U farinam-lab`. Historical releases have their original license; do not pin retired versions from PyPI.
 
 ## Try it in three steps
 
@@ -124,6 +124,6 @@ No converter handles every artist. Violin, polar, 3D and dendrogram geometry are
 - [Interactive bridge and limits](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/interactive-bridge.md)
 - [Native chart gallery](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/guides/native-gallery.md)
 - [Quickstart notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Interactive notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
-- [Release notes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/RELEASE_0.4.2.md) · [Issues](https://github.com/farinamfoghi/farinam-lab-docs/issues)
+- [Release notes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/RELEASE_0.5.0.md) · [Issues](https://github.com/farinamfoghi/farinam-lab-docs/issues)
 
-Farinam Lab is distributed under MIT; bundled font assets use OFL-1.1. Built by Farinam Foghi.
+Farinam Lab v0.5.0+ is distributed under the [Proprietary Free-Use License](docs/SOFTWARE-LICENSE.md); bundled font assets use OFL-1.1. Prior MIT rights remain unchanged. Built by Farinam Foghi.

@@ -15,4 +15,4 @@ Patch release of the opt-in interactive bridge; the static default is unchanged.
   with no stale results due to identical custom colormap names or modification.
 - Added regression coverage and light/dark categorical-line gallery examples.
 
-Previous releases remain installable. See [interactive guide](interactive-bridge.md).
+Historical note: previous releases were installable at the time. For new installations, use the current release. See [interactive guide](interactive-bridge.md).

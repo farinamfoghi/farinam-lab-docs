@@ -4,11 +4,11 @@
 
 - Official Python distribution: [farinam-lab on PyPI](https://pypi.org/project/farinam-lab/).
 - Official documentation and examples: [farinamfoghi/farinam-lab](https://github.com/farinamfoghi/farinam-lab-docs).
-- Copyright © 2026 Farinam Foghi, as stated in the repository [MIT License](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/LICENSE).
+- Copyright © 2026 Farinam Foghi. [Software license from v0.5.0](SOFTWARE-LICENSE.md); [historical MIT notice](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/LICENSE).
 
 ## Using the software and referring to the project
 
-The published MIT-licensed software can be used, modified and redistributed under its existing license. Copies or substantial portions must retain the copyright and permission notice. Bundled fonts have their own OFL-1.1 terms. This identity page does **not** change those licenses or withdraw permissions granted for previously published versions.
+The official software from v0.5.0 is a proprietary free-use binary distribution. Users may use the official package freely for personal, educational and commercial analysis, including client work, and share their own outputs. Consult the [software license](SOFTWARE-LICENSE.md) for precise terms. Earlier MIT-licensed releases and third-party components keep their existing permissions; copies or substantial portions of historical MIT material retain its copyright and permission notice. Bundled fonts keep OFL-1.1.
 
 When describing an independently maintained fork or derivative, accurately identify its origin and distinguish it from the official Farinam Lab distribution. Do not represent an independent package as an official release or claim endorsement by Farinam Foghi without permission. Accurate descriptive references to Farinam Lab and its software are welcome.
 
