@@ -1,0 +1,274 @@
+{
+  "version": "0.4.2",
+  "rendered": [
+    {
+      "step": "h_style_table_df_frame",
+      "path": "variants/h_style_table_df_frame.png",
+      "sha256": "4572760dc26707959ab5876327f85b9852de4b2dece53cad9628b3a503d935c2",
+      "size": [
+        760,
+        203
+      ]
+    },
+    {
+      "step": "h_style_table_df_series",
+      "path": "variants/h_style_table_df_series.png",
+      "sha256": "42bbdda6755950f6435e20cd0314376c0bb067af62521c5c44850c8ae70c1daf",
+      "size": [
+        760,
+        238
+      ]
+    },
+    {
+      "step": "h_style_table_caption_text",
+      "path": "variants/h_style_table_caption_text.png",
+      "sha256": "c74d75d4b11a48d702fdf914ad35a9960110b18f488d27ebaa8d591b41c74c04",
+      "size": [
+        1474,
+        1064
+      ]
+    },
+    {
+      "step": "h_style_table_fmt_string",
+      "path": "variants/h_style_table_fmt_string.png",
+      "sha256": "72c17cef857c9b721df49b252a0312b0748124b5c98a6d05fb0d25711a1f53d1",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_fmt_callable",
+      "path": "variants/h_style_table_fmt_callable.png",
+      "sha256": "0da44f9339da9bb323bfc3752f21aa9d23b1483c566567c6e528b31dfa64168a",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_fmt_multiple",
+      "path": "variants/h_style_table_fmt_multiple.png",
+      "sha256": "a02ac9c3f397d4942c08a696d90b4e7b06382e1aba445d90c2e8961741deaa3e",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_bar_cols_one",
+      "path": "variants/h_style_table_bar_cols_one.png",
+      "sha256": "5b7e9c218dc89a4af2387b71f49b71cb811c98693929d2de39e3d6bb69f98883",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_bar_cols_multiple",
+      "path": "variants/h_style_table_bar_cols_multiple.png",
+      "sha256": "be3b1e3c85613db36898330affba620317f6c48df107f7a2aef01f89289acd8d",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_bar_cols_none",
+      "path": "variants/h_style_table_bar_cols_none.png",
+      "sha256": "39dfaee2926b63114d665530241a4a9cdd11b65038e1513207967c8c4ec5f9a9",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_hide_index_true",
+      "path": "variants/h_style_table_hide_index_true.png",
+      "sha256": "772a9601b94f98fb115c792ffcdddd6a99657bbf0ddfda02ae9e552e99b32583",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_hide_index_false",
+      "path": "variants/h_style_table_hide_index_false.png",
+      "sha256": "39dfaee2926b63114d665530241a4a9cdd11b65038e1513207967c8c4ec5f9a9",
+      "size": [
+        1474,
+        946
+      ]
+    },
+    {
+      "step": "h_style_table_df_missing",
+      "path": "variants/h_style_table_df_missing.png",
+      "sha256": "ab0e9b341296632f77b29d91630e1423415a7478444599ad4e7d93cda273a7a2",
+      "size": [
+        760,
+        139
+      ]
+    },
+    {
+      "step": "h_mark_plotly_fig_native",
+      "path": "variants/h_mark_plotly_fig_native.png",
+      "sha256": "b491206620b6aa4c9f313912d5063e90785a77b12783233ab9d86f13cea5fcb4",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_max_labels_0",
+      "path": "variants/h_mark_plotly_max_labels_0.png",
+      "sha256": "04990b48fbd13c0e44492c06953cf6ba7b527b55f93266df8050add21a6aa9e7",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_max_labels_2",
+      "path": "variants/h_mark_plotly_max_labels_2.png",
+      "sha256": "befd15169edb0447850ea6393dc866cbaa3e0f6b912d22b0555c57f21f99d402",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_max_labels_12",
+      "path": "variants/h_mark_plotly_max_labels_12.png",
+      "sha256": "27ccf595306797b5f2c4ef33229dfb9f7e7ef4be43a34eaf309b3e7eed63541e",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_highlight_mode_auto",
+      "path": "variants/h_mark_plotly_highlight_mode_auto.png",
+      "sha256": "9d81b69ea1770e5dde73d1b1ca76bc6ef34fd0cccd7c370dd303196c750514de",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_highlight_mode_focus",
+      "path": "variants/h_mark_plotly_highlight_mode_focus.png",
+      "sha256": "9d81b69ea1770e5dde73d1b1ca76bc6ef34fd0cccd7c370dd303196c750514de",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_highlight_mode_detail",
+      "path": "variants/h_mark_plotly_highlight_mode_detail.png",
+      "sha256": "e1b87f5c4b5956f84ceebbaadf7f255180845091e4ddf9217b4a96ebb7f64f83",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_highlight_mode_none",
+      "path": "variants/h_mark_plotly_highlight_mode_none.png",
+      "sha256": "9d81b69ea1770e5dde73d1b1ca76bc6ef34fd0cccd7c370dd303196c750514de",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_role_auto",
+      "path": "variants/h_mark_plotly_role_auto.png",
+      "sha256": "27ccf595306797b5f2c4ef33229dfb9f7e7ef4be43a34eaf309b3e7eed63541e",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_role_scatter",
+      "path": "variants/h_mark_plotly_role_scatter.png",
+      "sha256": "9d81b69ea1770e5dde73d1b1ca76bc6ef34fd0cccd7c370dd303196c750514de",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_role_area",
+      "path": "variants/h_mark_plotly_role_area.png",
+      "sha256": "54135240e0fb9c26184f4805aaa11bb7739d15eaebb91015dbe3bd6a8bb3d73e",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_ecdfnorm_probability",
+      "path": "variants/h_mark_plotly_ecdfnorm_probability.png",
+      "sha256": "c0b894331ff303ff17739af1e7881f66e1aacaa9bb14cc1e8f92db605292e6a4",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_ecdfnorm_percent",
+      "path": "variants/h_mark_plotly_ecdfnorm_percent.png",
+      "sha256": "ddda8b8248aec0d800ade8bfa156bc74ee2098e96b88128c9967db3a1e6228f2",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_ecdfnorm_count",
+      "path": "variants/h_mark_plotly_ecdfnorm_count.png",
+      "sha256": "d52059c948772a5042f4fc0ab63b4ae5a5c5b3ba0db07134b3f2a83f9d30b46e",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_role_ecdf",
+      "path": "variants/h_mark_plotly_role_ecdf.png",
+      "sha256": "c0b894331ff303ff17739af1e7881f66e1aacaa9bb14cc1e8f92db605292e6a4",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_exclude_empty",
+      "path": "variants/h_mark_plotly_exclude_empty.png",
+      "sha256": "b491206620b6aa4c9f313912d5063e90785a77b12783233ab9d86f13cea5fcb4",
+      "size": [
+        1556,
+        634
+      ]
+    },
+    {
+      "step": "h_mark_plotly_exclude_point",
+      "path": "variants/h_mark_plotly_exclude_point.png",
+      "sha256": "fa32849cc33e97024c1fcfa8ae2048a5ec4a5a487f9f587169eca1d1a310c785",
+      "size": [
+        1556,
+        634
+      ]
+    }
+  ],
+  "known_upstream_warnings": {
+    "upstream_seaborn_vert": 2
+  },
+  "unexpected_warnings": [],
+  "findfont_warnings": [],
+  "text_overlap_candidates": [],
+  "source_run": "https://github.com/farinamfoghi/farinam-lab-docs/actions/runs/51810813419",
+  "note": "Warning/overlap totals are from the complete browser run (7 core and 29 helper cases)."
+}

@@ -1,0 +1,801 @@
+[
+  {
+    "key": "sns-barplot",
+    "output": "chart",
+    "covers": [
+      "sns.barplot"
+    ]
+  },
+  {
+    "key": "sns-countplot",
+    "output": "chart",
+    "covers": [
+      "sns.countplot"
+    ]
+  },
+  {
+    "key": "sns-histplot",
+    "output": "chart",
+    "covers": [
+      "sns.histplot"
+    ]
+  },
+  {
+    "key": "sns-lineplot",
+    "output": "chart",
+    "covers": [
+      "sns.lineplot"
+    ]
+  },
+  {
+    "key": "sns-pointplot",
+    "output": "chart",
+    "covers": [
+      "sns.pointplot"
+    ]
+  },
+  {
+    "key": "sns-scatterplot",
+    "output": "chart",
+    "covers": [
+      "sns.scatterplot"
+    ]
+  },
+  {
+    "key": "sns-kdeplot",
+    "output": "chart",
+    "covers": [
+      "sns.kdeplot"
+    ]
+  },
+  {
+    "key": "sns-ecdfplot",
+    "output": "chart",
+    "covers": [
+      "sns.ecdfplot"
+    ]
+  },
+  {
+    "key": "sns-boxplot",
+    "output": "chart",
+    "covers": [
+      "sns.boxplot"
+    ]
+  },
+  {
+    "key": "sns-heatmap",
+    "output": "chart",
+    "covers": [
+      "sns.heatmap"
+    ]
+  },
+  {
+    "key": "sns-stripplot",
+    "output": "chart",
+    "covers": [
+      "sns.stripplot"
+    ]
+  },
+  {
+    "key": "sns-swarmplot",
+    "output": "chart",
+    "covers": [
+      "sns.swarmplot"
+    ]
+  },
+  {
+    "key": "sns-regplot",
+    "output": "chart",
+    "covers": [
+      "sns.regplot"
+    ]
+  },
+  {
+    "key": "sns-residplot",
+    "output": "chart",
+    "covers": [
+      "sns.residplot"
+    ]
+  },
+  {
+    "key": "sns-violinplot",
+    "output": "chart",
+    "covers": [
+      "sns.violinplot"
+    ]
+  },
+  {
+    "key": "sns-boxenplot",
+    "output": "chart",
+    "covers": [
+      "sns.boxenplot"
+    ]
+  },
+  {
+    "key": "sns-rugplot",
+    "output": "chart",
+    "covers": [
+      "sns.rugplot"
+    ]
+  },
+  {
+    "key": "sns-relplot",
+    "output": "chart",
+    "covers": [
+      "sns.relplot"
+    ]
+  },
+  {
+    "key": "sns-displot",
+    "output": "chart",
+    "covers": [
+      "sns.displot"
+    ]
+  },
+  {
+    "key": "sns-catplot",
+    "output": "chart",
+    "covers": [
+      "sns.catplot"
+    ]
+  },
+  {
+    "key": "sns-lmplot",
+    "output": "chart",
+    "covers": [
+      "sns.lmplot"
+    ]
+  },
+  {
+    "key": "sns-jointplot",
+    "output": "chart",
+    "covers": [
+      "sns.jointplot"
+    ]
+  },
+  {
+    "key": "sns-pairplot",
+    "output": "chart",
+    "covers": [
+      "sns.pairplot"
+    ]
+  },
+  {
+    "key": "sns-clustermap",
+    "output": "chart",
+    "covers": [
+      "sns.clustermap"
+    ]
+  },
+  {
+    "key": "plt-plot",
+    "output": "chart",
+    "covers": [
+      "plt.plot"
+    ]
+  },
+  {
+    "key": "plt-scatter",
+    "output": "chart",
+    "covers": [
+      "plt.scatter"
+    ]
+  },
+  {
+    "key": "plt-bar",
+    "output": "chart",
+    "covers": [
+      "plt.bar"
+    ]
+  },
+  {
+    "key": "plt-barh",
+    "output": "chart",
+    "covers": [
+      "plt.barh"
+    ]
+  },
+  {
+    "key": "plt-hist",
+    "output": "chart",
+    "covers": [
+      "plt.hist"
+    ]
+  },
+  {
+    "key": "plt-pie",
+    "output": "chart",
+    "covers": [
+      "plt.pie"
+    ]
+  },
+  {
+    "key": "plt-boxplot",
+    "output": "chart",
+    "covers": [
+      "plt.boxplot"
+    ]
+  },
+  {
+    "key": "plt-violinplot",
+    "output": "chart",
+    "covers": [
+      "plt.violinplot"
+    ]
+  },
+  {
+    "key": "plt-imshow",
+    "output": "chart",
+    "covers": [
+      "plt.imshow"
+    ]
+  },
+  {
+    "key": "plt-pcolormesh",
+    "output": "chart",
+    "covers": [
+      "plt.pcolormesh"
+    ]
+  },
+  {
+    "key": "plt-hexbin",
+    "output": "chart",
+    "covers": [
+      "plt.hexbin"
+    ]
+  },
+  {
+    "key": "plt-stem",
+    "output": "chart",
+    "covers": [
+      "plt.stem"
+    ]
+  },
+  {
+    "key": "plt-step",
+    "output": "chart",
+    "covers": [
+      "plt.step"
+    ]
+  },
+  {
+    "key": "plt-errorbar",
+    "output": "chart",
+    "covers": [
+      "plt.errorbar"
+    ]
+  },
+  {
+    "key": "plt-stackplot",
+    "output": "chart",
+    "covers": [
+      "plt.stackplot"
+    ]
+  },
+  {
+    "key": "plt-fill_between",
+    "output": "chart",
+    "covers": [
+      "plt.fill_between"
+    ]
+  },
+  {
+    "key": "plt-fill_betweenx",
+    "output": "chart",
+    "covers": [
+      "plt.fill_betweenx"
+    ]
+  },
+  {
+    "key": "plt-figure",
+    "output": "chart",
+    "covers": [
+      "plt.figure"
+    ]
+  },
+  {
+    "key": "plt-subplots",
+    "output": "chart",
+    "covers": [
+      "plt.subplots"
+    ]
+  },
+  {
+    "key": "px-bar",
+    "output": "chart",
+    "covers": [
+      "px.bar"
+    ]
+  },
+  {
+    "key": "px-line",
+    "output": "chart",
+    "covers": [
+      "px.line"
+    ]
+  },
+  {
+    "key": "px-scatter",
+    "output": "chart",
+    "covers": [
+      "px.scatter"
+    ]
+  },
+  {
+    "key": "px-scatter_3d",
+    "output": "chart",
+    "covers": [
+      "px.scatter_3d"
+    ]
+  },
+  {
+    "key": "px-area",
+    "output": "chart",
+    "covers": [
+      "px.area"
+    ]
+  },
+  {
+    "key": "px-histogram",
+    "output": "chart",
+    "covers": [
+      "px.histogram"
+    ]
+  },
+  {
+    "key": "px-box",
+    "output": "chart",
+    "covers": [
+      "px.box"
+    ]
+  },
+  {
+    "key": "px-violin",
+    "output": "chart",
+    "covers": [
+      "px.violin"
+    ]
+  },
+  {
+    "key": "px-pie",
+    "output": "chart",
+    "covers": [
+      "px.pie"
+    ]
+  },
+  {
+    "key": "px-imshow",
+    "output": "chart",
+    "covers": [
+      "px.imshow"
+    ]
+  },
+  {
+    "key": "px-density_heatmap",
+    "output": "chart",
+    "covers": [
+      "px.density_heatmap"
+    ]
+  },
+  {
+    "key": "px-density_contour",
+    "output": "chart",
+    "covers": [
+      "px.density_contour"
+    ]
+  },
+  {
+    "key": "px-ecdf",
+    "output": "chart",
+    "covers": [
+      "px.ecdf"
+    ]
+  },
+  {
+    "key": "px-funnel",
+    "output": "chart",
+    "covers": [
+      "px.funnel"
+    ]
+  },
+  {
+    "key": "px-scatter_matrix",
+    "output": "chart",
+    "covers": [
+      "px.scatter_matrix"
+    ]
+  },
+  {
+    "key": "control-top-focus",
+    "output": "chart",
+    "covers": [
+      "top",
+      "sort",
+      "focus",
+      "unit",
+      "title"
+    ]
+  },
+  {
+    "key": "control-bottom",
+    "output": "chart",
+    "covers": [
+      "top",
+      "focus"
+    ]
+  },
+  {
+    "key": "control-top-alias",
+    "output": "chart",
+    "covers": [
+      "top_n",
+      "sort",
+      "highlights"
+    ]
+  },
+  {
+    "key": "control-reference",
+    "output": "chart",
+    "covers": [
+      "ref",
+      "unit"
+    ]
+  },
+  {
+    "key": "control-date-events",
+    "output": "chart",
+    "covers": [
+      "ref",
+      "direct_labels"
+    ]
+  },
+  {
+    "key": "control-focused-change",
+    "output": "chart",
+    "covers": [
+      "focus",
+      "pct_change"
+    ]
+  },
+  {
+    "key": "control-change",
+    "output": "chart",
+    "covers": [
+      "pct_change",
+      "highlight_mode"
+    ]
+  },
+  {
+    "key": "control-pct",
+    "output": "chart",
+    "covers": [
+      "pct"
+    ]
+  },
+  {
+    "key": "control-diff",
+    "output": "chart",
+    "covers": [
+      "diff"
+    ]
+  },
+  {
+    "key": "control-panels",
+    "output": "chart",
+    "covers": [
+      "x_list",
+      "title"
+    ]
+  },
+  {
+    "key": "control-panels-y",
+    "output": "chart",
+    "covers": [
+      "y_list"
+    ]
+  },
+  {
+    "key": "control-density",
+    "output": "chart",
+    "covers": [
+      "unit",
+      "ref"
+    ]
+  },
+  {
+    "key": "control-kde",
+    "output": "chart",
+    "covers": [
+      "unit",
+      "ref"
+    ]
+  },
+  {
+    "key": "control-titles",
+    "output": "chart",
+    "covers": [
+      "title",
+      "subtitle",
+      "source"
+    ]
+  },
+  {
+    "key": "control-no-highlights",
+    "output": "chart",
+    "covers": [
+      "highlights"
+    ]
+  },
+  {
+    "key": "control-budget",
+    "output": "chart",
+    "covers": [
+      "max_labels",
+      "highlight_mode"
+    ]
+  },
+  {
+    "key": "control-box-ids",
+    "output": "chart",
+    "covers": [
+      "id_col",
+      "show_n",
+      "focus"
+    ]
+  },
+  {
+    "key": "control-box-report",
+    "output": "value",
+    "covers": [
+      "show_report",
+      "get_boxplot_report"
+    ]
+  },
+  {
+    "key": "control-stat-groups",
+    "output": "chart",
+    "covers": [
+      "stats"
+    ]
+  },
+  {
+    "key": "control-matrix-mask",
+    "output": "chart",
+    "covers": [
+      "mask_upper"
+    ]
+  },
+  {
+    "key": "control-dark",
+    "output": "chart",
+    "covers": [
+      "use",
+      "theme"
+    ]
+  },
+  {
+    "key": "control-preset-story",
+    "output": "chart",
+    "covers": [
+      "preset",
+      "use"
+    ]
+  },
+  {
+    "key": "control-preset-eda",
+    "output": "chart",
+    "covers": [
+      "preset",
+      "use"
+    ]
+  },
+  {
+    "key": "control-preset-paper",
+    "output": "chart",
+    "covers": [
+      "preset",
+      "use"
+    ]
+  },
+  {
+    "key": "control-session",
+    "output": "chart",
+    "covers": [
+      "use",
+      "style",
+      "theme",
+      "preset",
+      "title",
+      "unit",
+      "source",
+      "dpi",
+      "pandas_options",
+      "direct_labels",
+      "dual_svg"
+    ]
+  },
+  {
+    "key": "helper-show",
+    "output": "chart",
+    "covers": [
+      "show"
+    ]
+  },
+  {
+    "key": "helper-overview",
+    "output": "chart",
+    "covers": [
+      "show"
+    ]
+  },
+  {
+    "key": "helper-dumbbell",
+    "output": "chart",
+    "covers": [
+      "dumbbell"
+    ]
+  },
+  {
+    "key": "helper-pareto",
+    "output": "chart",
+    "covers": [
+      "pareto"
+    ]
+  },
+  {
+    "key": "helper-polish",
+    "output": "chart",
+    "covers": [
+      "polish"
+    ]
+  },
+  {
+    "key": "helper-grid",
+    "output": "chart",
+    "covers": [
+      "make_grid",
+      "share_legend"
+    ]
+  },
+  {
+    "key": "helper-styling",
+    "output": "chart",
+    "covers": [
+      "label_bars",
+      "style_ax",
+      "add_refline"
+    ]
+  },
+  {
+    "key": "helper-annotate",
+    "output": "chart",
+    "covers": [
+      "annotate"
+    ]
+  },
+  {
+    "key": "helper-clean-pairplot",
+    "output": "chart",
+    "covers": [
+      "clean_pairplot"
+    ]
+  },
+  {
+    "key": "helper-layout",
+    "output": "chart",
+    "covers": [
+      "configure_layout",
+      "LayoutPolicy"
+    ]
+  },
+  {
+    "key": "helper-layout-report",
+    "output": "value",
+    "covers": [
+      "get_layout_policy",
+      "content_size",
+      "reset_layout_policy"
+    ]
+  },
+  {
+    "key": "helper-insights",
+    "output": "value",
+    "covers": [
+      "insights",
+      "InsightReport",
+      "to_markdown",
+      "to_dict"
+    ]
+  },
+  {
+    "key": "helper-marks",
+    "output": "value",
+    "covers": [
+      "get_marks"
+    ]
+  },
+  {
+    "key": "helper-chart-report",
+    "output": "value",
+    "covers": [
+      "get_chart_report"
+    ]
+  },
+  {
+    "key": "helper-box-report",
+    "output": "value",
+    "covers": [
+      "boxplot_report",
+      "BoxplotReport"
+    ]
+  },
+  {
+    "key": "helper-outliers",
+    "output": "value",
+    "covers": [
+      "flag_outliers"
+    ]
+  },
+  {
+    "key": "helper-points",
+    "output": "value",
+    "covers": [
+      "important_points",
+      "Point"
+    ]
+  },
+  {
+    "key": "helper-profile",
+    "output": "value",
+    "covers": [
+      "profile_data"
+    ]
+  },
+  {
+    "key": "helper-table",
+    "output": "html",
+    "covers": [
+      "style_table"
+    ]
+  },
+  {
+    "key": "helper-format",
+    "output": "value",
+    "covers": [
+      "format_number",
+      "human_fmt",
+      "PALETTE",
+      "Mark"
+    ]
+  },
+  {
+    "key": "helper-export",
+    "output": "chart",
+    "covers": [
+      "save"
+    ]
+  },
+  {
+    "key": "helper-reset",
+    "output": "value",
+    "covers": [
+      "setup_notebook",
+      "reset_notebook",
+      "reset"
+    ]
+  },
+  {
+    "key": "helper-plotly-mark",
+    "output": "chart",
+    "covers": [
+      "mark_plotly"
+    ]
+  },
+  {
+    "key": "helper-plotly-report",
+    "output": "value",
+    "covers": [
+      "get_plotly_report"
+    ]
+  }
+]

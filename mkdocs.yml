@@ -1,0 +1,183 @@
+site_name: Farinam Lab
+site_url: https://farinamfoghi.github.io/farinam-lab-docs/
+site_description: Chart-first visual analytics for Python notebooks
+repo_url: https://github.com/farinamfoghi/farinam-lab-docs
+repo_name: farinamfoghi/farinam-lab-docs
+theme:
+  name: material
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - content.code.copy
+  - search.suggest
+  - search.highlight
+  palette:
+  - scheme: default
+    primary: teal
+    accent: teal
+    toggle:
+      icon: material/weather-night
+      name: Switch to dark
+  - scheme: slate
+    primary: teal
+    accent: teal
+    toggle:
+      icon: material/weather-sunny
+      name: Switch to light
+markdown_extensions:
+- md_in_html
+- tables
+- admonition
+- pymdownx.highlight
+- pymdownx.superfences
+- pymdownx.tabbed
+extra_css:
+- extra.css
+nav:
+- Home: index.md
+- Learn:
+  - Visual Step-by-Step Tutorial: TUTORIAL.md
+  - Helper Functions (visual): HELPERS.md
+  - توابع کمکی (تصویری): HELPERS.fa.md
+  - آموزش تصویری قدم‌به‌قدم: TUTORIAL.fa.md
+  - 120 seconds: guides/120-seconds.md
+  - فارسی: guides/120-seconds.fa.md
+  - Example data: guides/data.md
+  - Quickstart: QUICKSTART.md
+  - Cookbook: COOKBOOK.md
+  - Interactive bridge: interactive-bridge.md
+  - راهنمای نصب: QUICKSTART.fa.md
+- Gallery:
+  - Native gallery: guides/native-gallery.md
+  - All examples: gallery/index.md
+  - Seaborn charts:
+    - sns.barplot: gallery/sns-barplot.md
+    - sns.countplot: gallery/sns-countplot.md
+    - sns.histplot: gallery/sns-histplot.md
+    - sns.lineplot: gallery/sns-lineplot.md
+    - sns.pointplot: gallery/sns-pointplot.md
+    - sns.scatterplot: gallery/sns-scatterplot.md
+    - sns.kdeplot: gallery/sns-kdeplot.md
+    - sns.ecdfplot: gallery/sns-ecdfplot.md
+    - sns.boxplot: gallery/sns-boxplot.md
+    - sns.heatmap: gallery/sns-heatmap.md
+    - sns.stripplot: gallery/sns-stripplot.md
+    - sns.swarmplot: gallery/sns-swarmplot.md
+    - sns.regplot: gallery/sns-regplot.md
+    - sns.residplot: gallery/sns-residplot.md
+    - sns.violinplot: gallery/sns-violinplot.md
+    - sns.boxenplot: gallery/sns-boxenplot.md
+    - sns.rugplot: gallery/sns-rugplot.md
+    - sns.relplot: gallery/sns-relplot.md
+    - sns.displot: gallery/sns-displot.md
+    - sns.catplot: gallery/sns-catplot.md
+    - sns.lmplot: gallery/sns-lmplot.md
+    - sns.jointplot: gallery/sns-jointplot.md
+    - sns.pairplot: gallery/sns-pairplot.md
+    - sns.clustermap: gallery/sns-clustermap.md
+  - Matplotlib charts:
+    - plt.plot: gallery/plt-plot.md
+    - plt.scatter: gallery/plt-scatter.md
+    - plt.bar: gallery/plt-bar.md
+    - plt.barh: gallery/plt-barh.md
+    - plt.hist: gallery/plt-hist.md
+    - plt.pie: gallery/plt-pie.md
+    - plt.boxplot: gallery/plt-boxplot.md
+    - plt.violinplot: gallery/plt-violinplot.md
+    - plt.imshow: gallery/plt-imshow.md
+    - plt.pcolormesh: gallery/plt-pcolormesh.md
+    - plt.hexbin: gallery/plt-hexbin.md
+    - plt.stem: gallery/plt-stem.md
+    - plt.step: gallery/plt-step.md
+    - plt.errorbar: gallery/plt-errorbar.md
+    - plt.stackplot: gallery/plt-stackplot.md
+    - plt.fill_between: gallery/plt-fill_between.md
+    - plt.fill_betweenx: gallery/plt-fill_betweenx.md
+    - plt.figure: gallery/plt-figure.md
+    - plt.subplots: gallery/plt-subplots.md
+  - Plotly charts:
+    - px.bar: gallery/px-bar.md
+    - px.line: gallery/px-line.md
+    - px.scatter: gallery/px-scatter.md
+    - px.scatter_3d: gallery/px-scatter_3d.md
+    - px.area: gallery/px-area.md
+    - px.histogram: gallery/px-histogram.md
+    - px.box: gallery/px-box.md
+    - px.violin: gallery/px-violin.md
+    - px.pie: gallery/px-pie.md
+    - px.imshow: gallery/px-imshow.md
+    - px.density_heatmap: gallery/px-density_heatmap.md
+    - px.density_contour: gallery/px-density_contour.md
+    - px.ecdf: gallery/px-ecdf.md
+    - px.funnel: gallery/px-funnel.md
+    - px.scatter_matrix: gallery/px-scatter_matrix.md
+  - Farinam controls:
+    - Rank and keep a lower-ranked focus: gallery/control-top-focus.md
+    - Select the bottom categories: gallery/control-bottom.md
+    - Use the top_n spelling: gallery/control-top-alias.md
+    - Target, average and median: gallery/control-reference.md
+    - Date event and campaign interval: gallery/control-date-events.md
+    - Compare percentage change for focused series: gallery/control-focused-change.md
+    - Single-series start-to-end change: gallery/control-change.md
+    - Show share of displayed totals: gallery/control-pct.md
+    - Compare two rendered group estimates: gallery/control-diff.md
+    - Build named-feature panels: gallery/control-panels.md
+    - Compare several numeric measures: gallery/control-panels-y.md
+    - Highlight the plotted distribution variable: gallery/control-density.md
+    - Horizontal density reference: gallery/control-kde.md
+    - Write explanatory titles and footnotes: gallery/control-titles.md
+    - Retain only the native chart: gallery/control-no-highlights.md
+    - Limit automatic labels: gallery/control-budget.md
+    - Show source-row IDs and counts: gallery/control-box-ids.md
+    - Request the complete outlier table: gallery/control-box-report.md
+    - Independent-group statistical overlay: gallery/control-stat-groups.md
+    - Mask redundant heatmap cells: gallery/control-matrix-mask.md
+    - Choose dark notebook appearance: gallery/control-dark.md
+    - Story preset: gallery/control-preset-story.md
+    - EDA preset: gallery/control-preset-eda.md
+    - Paper preset: gallery/control-preset-paper.md
+    - Session defaults and temporary style: gallery/control-session.md
+  - Notebook and analytical tools:
+    - Automatic feature selection: gallery/helper-show.md
+    - Bounded DataFrame overview: gallery/helper-overview.md
+    - Compare before and after: gallery/helper-dumbbell.md
+    - Prioritize contribution: gallery/helper-pareto.md
+    - Enhance an existing native Matplotlib chart: gallery/helper-polish.md
+    - Build a composition with shared legend: gallery/helper-grid.md
+    - Style native axes and label bars: gallery/helper-styling.md
+    - Add semantic marks to an existing line: gallery/helper-annotate.md
+    - Create a readable pair grid: gallery/helper-clean-pairplot.md
+    - Change the bounded layout policy: gallery/helper-layout.md
+    - Inspect policy and calculate dimensions: gallery/helper-layout-report.md
+    - Get machine-readable chart insights: gallery/helper-insights.md
+    - Inspect selected mark states: gallery/helper-marks.md
+    - Retrieve all semantic candidates: gallery/helper-chart-report.md
+    - Calculate exact boxplot statistics independently: gallery/helper-box-report.md
+    - Find IQR candidates by group: gallery/helper-outliers.md
+    - Select actual important observations: gallery/helper-points.md
+    - Profile column quality: gallery/helper-profile.md
+    - Create a presentation-ready table: gallery/helper-table.md
+    - Format values without losing tiny nonzero data: gallery/helper-format.md
+    - Export a paper-quality PNG: gallery/helper-export.md
+    - Configure and restore the notebook session: gallery/helper-reset.md
+    - Mark existing native Plotly traces: gallery/helper-plotly-mark.md
+    - Read Plotly semantic candidates: gallery/helper-plotly-report.md
+- Reference:
+  - Native accessor and grids: reference/native-accessor.md
+  - Controls: reference/controls.md
+  - Functions: reference/functions.md
+  - API overview: API.md
+  - Chart support: CHART_SUPPORT.md
+- Project:
+  - Official identity and attribution: BRAND.md
+  - Benchmark: BENCHMARK.md
+  - Comparison: COMPETITIVE_REVIEW.md
+  - Website integration: WEBSITE.md
+  - Release 0.4.2: RELEASE_0.4.2.md
+  - Release 0.4.1: RELEASE_0.4.1.md
+  - Release 0.4.0: RELEASE_0.4.0.md
+  - Release 0.3.1: RELEASE_0.3.1.md
+  - Release 0.3.2: RELEASE_0.3.2.md
+  - Release 0.3.0: RELEASE_0.3.0.md
+  - Release 0.2.1: RELEASE_0.2.1.md

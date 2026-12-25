@@ -1,0 +1,10 @@
+:root {
+  --md-primary-fg-color: #145967;
+  --md-accent-fg-color: #087c78;
+}
+.md-typeset h1 { font-weight: 680; letter-spacing: -.025em; }
+.md-typeset h2 { font-weight: 620; }
+.md-typeset img { max-width: 100%; height: auto; border-radius: 6px; }
+.md-typeset table img { max-width: 240px; max-height: 145px; object-fit: contain; }
+.md-typeset table { font-size: .73rem; }
+[data-md-color-scheme="slate"] { --md-accent-fg-color: #62c5b4; }

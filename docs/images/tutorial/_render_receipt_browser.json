@@ -1,0 +1,74 @@
+{
+  "version": "0.4.2",
+  "rendered": [
+    {
+      "step": "28_interactive_preview",
+      "path": "28_interactive_preview.png",
+      "sha256": "713d1bd3b7c6596b5252532fd62079ffa309ff8137cf449a3653040e3854604a",
+      "size": [
+        1816,
+        747
+      ]
+    },
+    {
+      "step": "interactive_box",
+      "path": "variants/interactive_box.png",
+      "sha256": "8e379849e586d661dc847ee207cb906324c54b6c5f36838d785740c56b212103",
+      "size": [
+        1556,
+        577
+      ]
+    },
+    {
+      "step": "interactive_grid",
+      "path": "variants/interactive_grid.png",
+      "sha256": "c537388d331d93d8d276248f26ba1a4b862b963c8e74c62ac1904fd7bc0fca2b",
+      "size": [
+        1474,
+        2016
+      ]
+    },
+    {
+      "step": "interactive_webgl",
+      "path": "variants/interactive_webgl.png",
+      "sha256": "450be981dad5ad031d0a7c1ba1505d7445bb5ad16f73f2f65dc6253093fb9ad3",
+      "size": [
+        992,
+        713
+      ]
+    },
+    {
+      "step": "interactive_keep_mpl",
+      "path": "variants/interactive_keep_mpl.png",
+      "sha256": "44a6114c2b0504905e9f68ed3c82d6612024c7ab4ca0979d15a9e4498ab0d278",
+      "size": [
+        1556,
+        651
+      ]
+    },
+    {
+      "step": "interactive_close_mpl",
+      "path": "variants/interactive_close_mpl.png",
+      "sha256": "44a6114c2b0504905e9f68ed3c82d6612024c7ab4ca0979d15a9e4498ab0d278",
+      "size": [
+        1556,
+        651
+      ]
+    },
+    {
+      "step": "styled_table",
+      "path": "variants/styled_table.png",
+      "sha256": "66e3f131016143a61c3ef19af74588151e9519d21a92fd9fb8ae63e87c475ea5",
+      "size": [
+        760,
+        269
+      ]
+    }
+  ],
+  "known_upstream_warnings": {
+    "upstream_seaborn_vert": 2
+  },
+  "unexpected_warnings": [],
+  "findfont_warnings": [],
+  "text_overlap_candidates": []
+}
