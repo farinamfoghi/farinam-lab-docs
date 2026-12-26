@@ -5,6 +5,10 @@
 
 **From exploratory plots to publication-ready insights — one native chart at a time.**
 
+**[Download and install from PyPI](https://pypi.org/project/farinam-lab/) · [Online documentation](https://farinamfoghi.github.io/farinam-lab-docs/)**
+
+For the library itself, use PyPI (or the `pip` command below). This GitHub repository contains public documentation and examples, not the proprietary implementation.
+
 **Start here:** [Visual Step-by-Step Tutorial (English)](docs/TUTORIAL.md) · [آموزش تصویری قدم‌به‌قدم (فارسی)](docs/TUTORIAL.fa.md)
 
 **Helper functions:** [Visual guide (English)](docs/HELPERS.md) · [تمام توابع کمکی، آموزش تصویری (فارسی)](docs/HELPERS.fa.md)
