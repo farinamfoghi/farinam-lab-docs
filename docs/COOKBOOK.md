@@ -349,8 +349,8 @@ df = pd.DataFrame({
 df["id"] = [f"O-{i:03d}" for i in range(len(df))]
 df.loc[0, "revenue"] = 110000
 
-g = sns.relplot(data=df, x="revenue", y="revenue", col="channel")
-g.fl.setup(title="Revenue by channel", source="Synthetic data")
+facet = sns.relplot(data=df, x="revenue", y="revenue", col="channel")
+facet.fl.setup(title="Revenue by channel", source="Synthetic data")
 plt.close("all")
 j = sns.jointplot(data=df, x="revenue", y="revenue", kind="scatter")
 j.fl.setup(title="Joint distribution")

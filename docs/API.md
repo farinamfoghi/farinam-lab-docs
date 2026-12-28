@@ -107,14 +107,14 @@ plt.show()
 
 | Method | Contract |
 |---|---|
-| `chart.fl.setup(**options)` | Enhance native object; returns same object except interactive=True. |
-| `chart.fl.reset()` | Restore accessor-managed appearance and remove its owned artists. |
-| `chart.fl.report()` | Mark report, verified BoxplotReport or per-panel report. |
-| `chart.fl.outliers()` | Verified chart-level source-row detections as a DataFrame. |
-| `chart.fl.add_outliers(rows=None)` | Register all or selected chart table positions and return consolidated registry. |
-| `chart.fl.insights()` | Auto-draw when needed, then return structured evidence; use .to_markdown() or .to_dict(). |
-| `chart.fl.save(path, preset=None, theme="current", dpi=None)` | Export, restoring display appearance afterward. |
-| `chart.fl.to_plotly(close_mpl=False)` | Convert supported native geometry, retaining original unless opted out. |
+| `ax.fl.setup(**options)` | Enhance native object; returns same object except interactive=True. |
+| `ax.fl.reset()` | Restore accessor-managed appearance and remove its owned artists. |
+| `ax.fl.report()` | Mark report, verified BoxplotReport or per-panel report. |
+| `ax.fl.outliers()` | Verified chart-level source-row detections as a DataFrame. |
+| `ax.fl.add_outliers(rows=None)` | Register all or selected chart table positions and return consolidated registry. |
+| `ax.fl.insights()` | Auto-draw when needed, then return structured evidence; use .to_markdown() or .to_dict(). |
+| `ax.fl.save(path, preset=None, theme="current", dpi=None)` | Export, restoring display appearance afterward. |
+| `ax.fl.to_plotly(close_mpl=False)` | Convert supported native geometry, retaining original unless opted out. |
 
 ## Grid and session
 
@@ -258,11 +258,11 @@ matched individual observations. A date event or time range on x is supported. H
 
 ## Correlation and outlier review
 
-See [0.6.0 upgrade](RELEASE_0.6.0.md) for `fl.corr`, `g.fl.outliers`, `g.fl.add_outliers`, consolidated registry, and review and persistence APIs.
+See [0.6.0 upgrade](RELEASE_0.6.0.md) for `fl.corr`, `ax.fl.outliers`, `ax.fl.add_outliers`, consolidated registry, and review and persistence APIs.
 
 ## Intelligent ranking and direct outlier commands
 
-See [0.7.0 upgrade](RELEASE_0.7.0.md) for all ranking options and `g.fl.setup(outliers="add")` (silent registration), `view`, `registry`, and `summary`.
+See [0.7.0 upgrade](RELEASE_0.7.0.md) for all ranking options and `ax.fl.setup(outliers="add")` (silent registration), `view`, `registry`, and `summary`.
 
 ## Correlation and central outlier registry (0.7.0)
 

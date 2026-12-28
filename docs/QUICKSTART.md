@@ -118,11 +118,11 @@ plt.show()
 Use the native axis returned by Seaborn. Choose the appropriate setup control for each chart type.
 
 ```python
-g = sns.barplot(data=df, x="region", y="revenue")
-g.fl.setup(top=2)
+ax = sns.barplot(data=df, x="region", y="revenue")
+ax.fl.setup(top=2)
 
-g = sns.boxplot(data=df, x="region", y="revenue")
-g.fl.setup(outliers="add", id_col="id")
+ax = sns.boxplot(data=df, x="region", y="revenue")
+ax.fl.setup(outliers="add", id_col="id")
 fl.outliers()
 ```
 

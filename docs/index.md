@@ -1,50 +1,48 @@
 # Farinam Lab
 
-**New in 0.7.0:** [Practical English guide](guides/analysis-workflows.md) · [آموزش عملی فارسی](guides/analysis-workflows.fa.md) · [What changed](RELEASE_0.7.0.md).
+## Turn Seaborn & Matplotlib plots into decision-ready charts in one line.
 
+Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlation masks, outlier IDs, Persian/RTL labels, or Plotly interactivity.
 
-> This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
+[Install from PyPI](https://pypi.org/project/farinam-lab/){ .md-button .md-button--primary }
+[Official product page](https://reasonandresult.com/research-and-tools/farinam-lab/){ .md-button }
 
+![Before and after: only Electronics exceeds the $65,000 target](images/hero-target-before-after.png)
 
-**Start here:** [Visual Step-by-Step Tutorial (English)](TUTORIAL.md) · [آموزش تصویری قدم‌به‌قدم (فارسی)](TUTORIAL.fa.md)
-
-**Helper functions:** [Visual guide (English)](HELPERS.md) · [تمام توابع کمکی، آموزش تصویری (فارسی)](HELPERS.fa.md)
-
-[Official project identity and attribution](BRAND.md) · [Software license](SOFTWARE-LICENSE.md)
-
-## A familiar plotting API, more informative charts.
-
-Read actual values, label important points, identify verified source outliers, and compare features without rebuilding the same notebook boilerplate. Native Seaborn, Matplotlib, and Plotly objects stay native.
-
-```shell
-python -m pip install -U farinam-lab
+```bash
+pip install -U farinam-lab
 ```
 
 ```python
 import seaborn as sns
 import farinam_lab as fl
-nemodar = sns.barplot(data=df, x="region", y="sales")
-nemodar.fl.setup()
+ax = sns.barplot(x=["Home", "Electronics", "Toys", "Sports"],
+                 y=[48000, 81000, 29000, 58000], color="#4274da")
+ax.fl.setup(unit="$", horiz_line={"Target": 65000})
 ```
 
-[Quickstart](QUICKSTART.md) · [15 recipes](COOKBOOK.md) · [Interactive bridge](interactive-bridge.md) · [Start in 120 seconds](guides/120-seconds.md) · [آموزش فارسی](guides/120-seconds.fa.md) · [Native gallery](guides/native-gallery.md) · [All examples](gallery/index.md)
+<div class="grid cards" markdown>
 
-![Four views of revenue](images/gallery_overview.png)
+- **[Quickstart](QUICKSTART.md)**
 
-## Learn by the question you need to answer
+    Install, annotate your first chart, and build a dashboard.
 
-| Goal | Start |
-|---|---|
-| Rank and compare | [Native Top / Bottom and Hue selection](guides/analysis-workflows.md) |
-| Track change | [Line plots](gallery/sns-lineplot.md) |
-| Understand distributions | [Histogram](gallery/control-density.md) |
-| Review outliers and IDs | [One-command register and review](guides/analysis-workflows.md) |
-| Compare features | [Panel grids](gallery/control-panels.md) |
-| Explore relationships | [Correlation matrix](guides/analysis-workflows.md) · [Scatter](gallery/sns-scatterplot.md) |
-| Create interactive views | [Plotly](gallery/px-line.md) |
+- **[Practical workflows](guides/analysis-workflows.md)**
 
-## Reference
+    Rank categories and hue groups, mask correlations, and review outliers.
 
-[Native accessor and grids](reference/native-accessor.md) · [Legacy chart controls](reference/controls.md) · [Exact public API](reference/functions.md) · [Supported charts and limits](CHART_SUPPORT.md)
+- **[API reference](reference/native-accessor.md)**
 
-Farinam Lab runs locally, with no automatic data uploads. Semantic labels mean what the plotted geometry or verified source data supports; in crowded figures, a mark may be omitted rather than forced into overlapping text.
+    Find supported options, signatures, methods and limitations.
+
+</div>
+
+[راهنمای فارسی](QUICKSTART.fa.md) · [آموزش عملی فارسی](guides/analysis-workflows.fa.md) · [Visual tutorial](TUTORIAL.md) · [Chart gallery](gallery/index.md) · [0.7.0 release notes](RELEASE_0.7.0.md)
+
+For optional capabilities, install:
+
+```bash
+pip install -U "farinam-lab[plotly,stats,rtl]"
+```
+
+Farinam Lab runs locally with no automatic data uploads. Static charts stay native and interactive conversion is opt-in. See the [software license](SOFTWARE-LICENSE.md) and [supported charts and limits](CHART_SUPPORT.md).

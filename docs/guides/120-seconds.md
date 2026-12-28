@@ -10,8 +10,8 @@ Start with the exact native plotting function, then call the accessor. Use the [
 ```python
 import seaborn as sns
 import farinam_lab as fl
-nemodar = sns.barplot(data=df, x="region", y="sales")
-nemodar.fl.setup()
+ax = sns.barplot(data=df, x="region", y="sales")
+ax.fl.setup()
 g = fl.grid(1,2)
 sns.barplot(data=df,x="region",y="sales",ax=g(1,1))
 sns.histplot(data=df,x="sales",ax=g(1,2))

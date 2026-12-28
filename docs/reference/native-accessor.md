@@ -5,8 +5,8 @@ Available in 0.3.0. Import once, draw with the original library, then enhance th
 ```python
 import farinam_lab as fl
 import seaborn as sns
-chart = sns.barplot(data=df, x="region", y="sales", errorbar=None)
-chart.fl.setup()  # returns the original Axes, not a wrapped chart
+ax = sns.barplot(data=df, x="region", y="sales", errorbar=None)
+ax.fl.setup()  # returns the original Axes, not a wrapped chart
 ```
 
 [Executed native gallery](../guides/native-gallery.md) · [Quickstart](../QUICKSTART.md)
@@ -67,16 +67,16 @@ On a multi-axes Figure, FacetGrid or JointGrid, use `title`, `subtitle`, `source
 ## Examples
 
 ```python
-c = sns.boxplot(data=df, x="region", y="sales")
-c.fl.setup(data=df, id_col="order_id", title="auto", box_stats="all")
-c.fl.report()  # summary + outlier IDs
+ax = sns.boxplot(data=df, x="region", y="sales")
+ax.fl.setup(data=df, id_col="order_id", title="auto", box_stats="all")
+ax.fl.report()  # summary + outlier IDs
 
-c = sns.lineplot(data=monthly, x="date", y="sales", hue="channel")
-c.fl.setup(line_color={"Online":"red"}, pct_change=True, legend="direct",
+ax = sns.lineplot(data=monthly, x="date", y="sales", hue="channel")
+ax.fl.setup(line_color={"Online":"red"}, pct_change=True, legend="direct",
            vert_line={"Launch":"2026-04-01", "Promo":("2026-04-01","2026-05-01")})
 
-c = sns.histplot(data=df, x="price", bins=12)
-c.fl.setup(unit="$", vert_line="median", data=df, title="auto")
+ax = sns.histplot(data=df, x="price", bins=12)
+ax.fl.setup(unit="$", vert_line="median", data=df, title="auto")
 ```
 
 ## Side-by-side native charts
@@ -94,11 +94,11 @@ Also `fl.grid(3)`, `fl.grid(2,2)`, `fl.grid("AB / CC")` (named mosaic: `g("A")`)
 
 ## Methods
 
-- `chart.fl.setup(...)` returns the exact native object.
-- `chart.fl.reset()` restores accessor-owned presentation and removes its artists.
-- `chart.fl.report()` returns a mark DataFrame or a verified BoxplotReport; grids yield per-panel reports.
-- `chart.fl.insights().to_markdown()` or `.to_dict()` return report data; Matplotlib draws before collection.
-- `chart.fl.save("chart.png", preset="slide", theme="light", dpi=300)` exports; also `paper`, `social`, `current` theme, and Plotly HTML. Plotly image export requires a working Kaleido/Chrome installation.
+- `ax.fl.setup(...)` returns the exact native object.
+- `ax.fl.reset()` restores accessor-owned presentation and removes its artists.
+- `ax.fl.report()` returns a mark DataFrame or a verified BoxplotReport; grids yield per-panel reports.
+- `ax.fl.insights().to_markdown()` or `.to_dict()` return report data; Matplotlib draws before collection.
+- `ax.fl.save("chart.png", preset="slide", theme="light", dpi=300)` exports; also `paper`, `social`, `current` theme, and Plotly HTML. Plotly image export requires a working Kaleido/Chrome installation.
 
 ## Boundaries and verification
 
@@ -108,19 +108,19 @@ Post-render geometry cannot tell how an arbitrary artist was originally computed
 
 ```python
 import plotly.express as px
-chart = px.scatter(df, x="visits", y="sales")
-chart.fl.setup(stats=True, x_marker={"max": "red"})
-chart.fl.insights()
+fig = px.scatter(df, x="visits", y="sales")
+fig.fl.setup(stats=True, x_marker={"max": "red"})
+fig.fl.insights()
 ```
 
 ```python
 import plotly.graph_objects as go
-chart = go.Figure([
+fig = go.Figure([
     go.Bar(x=["East", "West"], y=[10, 20], name="Before"),
     go.Bar(x=["East", "West"], y=[12, 15], name="After"),
 ])
-chart.update_layout(barmode="group")
-chart.fl.setup(diff=True, show_marker=False)
+fig.update_layout(barmode="group")
+fig.fl.setup(diff=True, show_marker=False)
 ```
 
 The differences compare the second displayed series with the first, by category;
@@ -130,4 +130,4 @@ positioning may differ with viewport size.
 
 ## Version 0.7.0 workflows
 
-[0.7.0 hands-on analysis workflows](../guides/analysis-workflows.md). `chart.fl.outliers()` returns verified chart-level detections; `chart.fl.add_outliers(rows=None)` adds them to the central registry. Reset restores presentation only, not the registry. Re-run setup with desired options together, since repeated setup starts from original chart geometry.
+[0.7.0 hands-on analysis workflows](../guides/analysis-workflows.md). `ax.fl.outliers()` returns verified chart-level detections; `ax.fl.add_outliers(rows=None)` adds them to the central registry. Reset restores presentation only, not the registry. Re-run setup with desired options together, since repeated setup starts from original chart geometry.

@@ -1,4 +1,6 @@
-# Prepare the examples
+# Prepare the legacy wrapper examples
+
+For the native API see the [Quickstart](../QUICKSTART.md). This setup imports the legacy Farinam notebook wrapper namespace, including its Seaborn-like functions.
 
 All examples use deterministic synthetic business data, no network or private records. Install with `python -m pip install 'farinam-lab[all]'`. The all extra includes SciPy and statsmodels for the clustering and LOWESS examples. Run this cell once and then run any gallery cell independently.
 

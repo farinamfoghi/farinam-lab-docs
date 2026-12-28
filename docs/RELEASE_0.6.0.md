@@ -6,10 +6,10 @@ Import Farinam Lab before plotting. Call ordinary Seaborn and then enhance its r
 ```python
 import farinam_lab as fl
 import seaborn as sns
-g = sns.heatmap(df.corr(method="spearman", numeric_only=True))
-g.fl.setup(mask_upper=True)
+ax = sns.heatmap(df.corr(method="spearman", numeric_only=True))
+ax.fl.setup(mask_upper=True)
 # Or:
-g = fl.corr(df, method="spearman", triangle="lower")
+ax = fl.corr(df, method="spearman", triangle="lower")
 ```
 
 - Automatic correlation recognition requires a matching, unique row/column index, a symmetric matrix, finite coefficients within [-1, 1], and unit nonmissing diagonal. Constant-column NaNs are preserved. A symmetric unit-diagonal ordinary matrix may look identical to a correlation matrix; use `correlation=False` to opt out or `correlation=True` to force the mode.
@@ -20,11 +20,11 @@ g = fl.corr(df, method="spearman", triangle="lower")
 ## Boxplots and outlier registry
 
 ```python
-g = sns.boxplot(data=df, x="Location", y="Temperature", whis=1.5)
-g.fl.setup(data=df, x="Location", y="Temperature",
+ax = sns.boxplot(data=df, x="Location", y="Temperature", whis=1.5)
+ax.fl.setup(data=df, x="Location", y="Temperature",
            id_col="ID", dataset_id="weather")
-g.fl.outliers()  # real DataFrame, original row positions and source values
-g.fl.add_outliers()
+ax.fl.outliers()  # real DataFrame, original row positions and source values
+ax.fl.add_outliers()
 fl.outliers()  # one observation per row, decreasing Outlier_Count
 fl.outliers(min_count=2)
 fl.outliers(view="details")
@@ -42,7 +42,7 @@ fl.review_outlier(row.dataset_id, row.row_key, status="Valid Extreme", notes="Re
 
 Supported statuses: Pending, Valid Extreme, Suspected Error, Corrected, Excluded, Retained. No data are changed, deleted or winsorized by the registry. A record remains flagged until explicitly cleared; a later chart with fewer outliers does not erase historical flags. A row is keyed by unique explicit ID, unique index, or original row position plus duplicate index. After an explicit dataset_id and valid unique ID column are assigned, subsequent charts of the same DataFrame inherit these settings. Existing session records migrate only if their identities and reviews can be preserved without conflict. Use a consistent user-defined dataset_id and its stable ID column when reloading data after a kernel restart. A default session dataset ID isolates different DataFrame objects, including identical copies; it cannot safely identify a reloaded dataset after restart. Positional identities require unchanged ordering.
 
-Use `g.fl.setup(..., outlier_actions=True)` for optional ipywidgets actions; Python commands work without widgets, including `g.fl.add_outliers(rows=[0, 2])`. Widget support depends on the notebook frontend and installed ipywidgets; no network calls are made. Named DataFrame, linear metric axis and verified box geometry are required for row identities; wide-form/anonymous arrays, transformed scale or custom group formatters may only provide geometry without source IDs. Native whis scalar or percentile pair and hue/order are captured at plotting time.
+Use `ax.fl.setup(..., outlier_actions=True)` for optional ipywidgets actions; Python commands work without widgets, including `ax.fl.add_outliers(rows=[0, 2])`. Widget support depends on the notebook frontend and installed ipywidgets; no network calls are made. Named DataFrame, linear metric axis and verified box geometry are required for row identities; wide-form/anonymous arrays, transformed scale or custom group formatters may only provide geometry without source IDs. Native whis scalar or percentile pair and hue/order are captured at plotting time.
 
 Registry is in-memory by default. Explicit opt-in local JSON persistence:
 ```python

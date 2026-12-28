@@ -1,6 +1,6 @@
 # Find IQR candidates by group
 
-> Native 0.7.0: `g = sns.boxplot(data=df, y="revenue")`, then `g.fl.setup(outliers="add")` adds verified rows silently; `fl.outliers()` returns a consolidated registry. [Review workflow](../guides/analysis-workflows.md). The older independent IQR helper calculates candidates only; it does not register them.
+> Native 0.7.0: `ax = sns.boxplot(data=df, y="revenue")`, then `ax.fl.setup(outliers="add")` adds verified rows silently; `fl.outliers()` returns a consolidated registry. [Review workflow](../guides/analysis-workflows.md). The older independent IQR helper calculates candidates only; it does not register them.
 
 
 Outliers are candidates for review, not instructions to delete rows.

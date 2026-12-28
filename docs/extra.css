@@ -1,10 +1,29 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url("assets/fonts/Vazirmatn.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 100 900;
+}
 :root {
-  --md-primary-fg-color: #145967;
-  --md-accent-fg-color: #087c78;
+  --md-primary-fg-color: #0b162c;
+  --md-accent-fg-color: #376dd4;
+  --md-typeset-a-color: #376dd4;
+}
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #f0b858;
+  --md-typeset-a-color: #91b6ff;
 }
 .md-typeset h1 { font-weight: 680; letter-spacing: -.025em; }
 .md-typeset h2 { font-weight: 620; }
 .md-typeset img { max-width: 100%; height: auto; border-radius: 6px; }
 .md-typeset table img { max-width: 240px; max-height: 145px; object-fit: contain; }
 .md-typeset table { font-size: .73rem; }
-[data-md-color-scheme="slate"] { --md-accent-fg-color: #62c5b4; }
+.md-typeset .md-button--primary { background-color: #376dd4; border-color: #376dd4; color: white; }
+.md-typeset .grid.cards > ul > li { border-radius: .6rem; }
+article[dir="rtl"] { font-family: Vazirmatn, Tahoma, sans-serif; text-align: right; line-height: 1.9; }
+article[dir="rtl"] h1, article[dir="rtl"] h2 { letter-spacing: 0; }
+article[dir="rtl"] pre, article[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; text-align: left; }
+article[dir="rtl"] .highlight, article[dir="rtl"] .highlighttable { direction: ltr; text-align: left; }
+article[dir="rtl"] ul, article[dir="rtl"] ol { padding-inline-start: 1.2em; }
+article[dir="rtl"] .md-typeset__table { direction: rtl; }
+article[dir="rtl"] table th, article[dir="rtl"] table td { text-align: start; }

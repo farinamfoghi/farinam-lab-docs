@@ -1,165 +1,65 @@
 # Farinam Lab
 
-**New in 0.7.0:** [Hands-on tutorial (English)](docs/guides/analysis-workflows.md) · [آموزش عملی فارسی](docs/guides/analysis-workflows.fa.md) · [Executable notebook](examples/analysis-workflows.ipynb).
+**Turn Seaborn & Matplotlib plots into decision-ready charts in one line.**
 
-
-> This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
-
-
-**From exploratory plots to publication-ready insights — one native chart at a time.**
-
-**[Download and install from PyPI](https://pypi.org/project/farinam-lab/) · [Online documentation](https://farinamfoghi.github.io/farinam-lab-docs/)**
-
-For the library itself, use PyPI (or the `pip` command below). This GitHub repository contains public documentation and examples, not the proprietary implementation.
-
-**Start here:** [Visual Step-by-Step Tutorial (English)](docs/TUTORIAL.md) · [آموزش تصویری قدم‌به‌قدم (فارسی)](docs/TUTORIAL.fa.md)
-
-**Helper functions:** [Visual guide (English)](docs/HELPERS.md) · [تمام توابع کمکی، آموزش تصویری (فارسی)](docs/HELPERS.fa.md)
-
-[Official project identity and attribution](docs/BRAND.md)
+Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlation masks, outlier IDs, Persian/RTL labels, or Plotly interactivity.
 
 [![PyPI](https://img.shields.io/pypi/v/farinam-lab)](https://pypi.org/project/farinam-lab/)
-[![Python](https://img.shields.io/pypi/pyversions/farinam-lab)](https://pypi.org/project/farinam-lab/)
-[![Software license](https://img.shields.io/badge/license-Farinam%20Lab%20Free--Use-blue)](docs/SOFTWARE-LICENSE.md)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb)
+[![Python 3.10–3.14](https://img.shields.io/badge/Python-3.10--3.14-376dd4)](https://pypi.org/project/farinam-lab/)
+[![Documentation](https://img.shields.io/badge/docs-Farinam%20Lab-0b162c)](https://farinamfoghi.github.io/farinam-lab-docs/)
 
-Keep your existing Seaborn, Matplotlib, Pandas and Plotly workflow. Import once, draw normally, then call `chart.fl.setup()`. Static charts stay native. Interactive conversion is opt-in.
-
-![Identical sample data: native Seaborn versus Farinam Lab annotations and typography](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero_before_after.png)
-
-
-## Correlation and outlier review (0.7.0)
-
-```python
-import farinam_lab as fl
-import seaborn as sns
-
-g = sns.heatmap(df.corr(numeric_only=True))
-g.fl.setup(mask_upper=True)
-
-# Review source observations without changing the dataset.
-g = sns.boxplot(data=df, x="Location", y="Temperature")
-g.fl.setup(outliers="add")
-fl.outliers()
-```
-
-[Correlation and outlier guide](docs/RELEASE_0.6.0.md) · [Executable notebook](examples/correlation-outliers.ipynb)
+![Before and after: only Electronics exceeds the $65,000 target](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero-target-before-after.png)
 
 ## Install
 
 ```bash
-python -m pip install farinam-lab
-# Upgrade an existing environment to the latest compatible stable release:
-python -m pip install -U farinam-lab
-# Optional interactive, statistical tests and Persian/Arabic shaping:
-python -m pip install -U "farinam-lab[plotly,stats,rtl]"
+pip install -U farinam-lab
 ```
 
-Supported CPython 3.10–3.14. In a notebook use `%pip install -U farinam-lab`, then restart the kernel if the package was previously imported. The distribution is `farinam-lab`; the Python import is `farinam_lab`. Use a supported CPython 3.10–3.14 environment and upgrade with `python -m pip install -U farinam-lab`. Historical releases have their original license; do not pin retired versions from PyPI.
+For optional Plotly interactivity, statistical overlays and Persian/Arabic text shaping:
 
-## Try it in three steps
+```bash
+pip install -U "farinam-lab[plotly,stats,rtl]"
+```
 
-Run this synthetic, reproducible dataset once (no external downloads):
+## Quickstart
 
 ```python
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
 import seaborn as sns
 import farinam_lab as fl
 
-rng = np.random.default_rng(42)
-df = pd.DataFrame({
-    "region": np.repeat(["North", "South", "East", "West"], 30),
-    "channel": np.tile(np.repeat(["Online", "Retail"], 15), 4),
-    "revenue": np.round(rng.normal(np.repeat([62000, 43000, 55000, 72000], 30), 6500)),
-})
-df["id"] = [f"O-{i:03d}" for i in range(len(df))]
-df.loc[0, "revenue"] = 110000
+ax = sns.barplot(x=["Home", "Electronics", "Toys", "Sports"],
+                 y=[48000, 81000, 29000, 58000], color="#4274da")
+ax.fl.setup(unit="$", horiz_line={"Target": 65000})
 ```
 
-### 1 · Start with a native chart
+Run in a Jupyter notebook (or use `matplotlib.pyplot.show()` in a script). Import Farinam Lab before plotting to enable supported source-data bindings. The original Seaborn/Matplotlib chart remains native.
 
-```python
-ax = sns.boxplot(data=df, x="region", y="revenue")
-ax.fl.setup(data=df, id_col="id", unit="$", title="auto")
-plt.show()
-```
+## Six ways to enhance your charts
 
-The box shows verified source observations, whisker statistics and outliers. IDs are only displayed if they can be matched to the provided source data.
+Use these controls on an appropriate native chart; no replacement plotting API is required.
 
-### 2 · Customize what matters
+| Goal | One-line enhancement |
+| --- | --- |
+| Add a target | `ax.fl.setup(unit="$", horiz_line={"Target": 65000})` |
+| Filter and rank categories | `ax.fl.setup(top=5, top_labels=3)` |
+| Mask a correlation matrix | `ax.fl.setup(mask_upper=True)` |
+| Record verified boxplot outliers | `ax.fl.setup(outliers="add", id_col="id")` |
+| Shape Persian/Arabic labels | `ax.fl.setup(rtl=True)` |
+| Convert to interactive Plotly | `fig = ax.fl.to_plotly()` |
 
-```python
-ax = sns.barplot(data=df, x="region", y="revenue", errorbar=None)
-ax.fl.setup(
-    color={"West": "#14866D"},
-    show_marker={"West": "{name}: {value}"},
-    unit="$", y_lim="zero", sort="desc",
-    horiz_line={"Target": 60000, "Typical range": (42000, 54000)},
-    title="Revenue by region", subtitle="Mean order value",
-)
-plt.show()
-```
+`top` ranks supported rendered bar/count estimates; `top_labels` can select annotations without removing observations. Outlier actions require verified source data and never change it. For a dashboard, use `g = fl.grid(...)` and `g.fl.setup()`. The optional Plotly conversion keeps the original Matplotlib figure unless explicitly closed.
 
-### 3 · Make it interactive
-Install the Plotly extra first. This example preserves the categorical axis and the rendered confidence band.
+## Learn and explore
 
-```python
-ax = sns.lineplot(data=df, x="region", y="revenue")
-fig = ax.fl.setup(unit="$", interactive=True, title="auto")
-fig  # rich display in Jupyter or Colab; use fig.show() in scripts
-```
+- [Official product page](https://reasonandresult.com/research-and-tools/farinam-lab/) · [Documentation](https://farinamfoghi.github.io/farinam-lab-docs/) · [PyPI](https://pypi.org/project/farinam-lab/) · [Public documentation repository](https://github.com/farinamfoghi/farinam-lab-docs)
+- [Quickstart](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART/) · [Practical workflows](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows/) · [API reference](https://farinamfoghi.github.io/farinam-lab-docs/reference/native-accessor/)
+- [راهنمای فارسی](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART.fa/) · [آموزش عملی فارسی](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows.fa/)
+- [Quickstart notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Analysis workflows (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/analysis-workflows.ipynb) · [Interactive notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
+- [Chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/gallery/) · [Supported charts and limits](https://farinamfoghi.github.io/farinam-lab-docs/CHART_SUPPORT/) · [0.7.0 release notes](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.7.0/) · [Report an issue](https://github.com/farinamfoghi/farinam-lab-docs/issues)
 
-![Bar, trend, box and distribution gallery](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/gallery_overview.png)
+## License
 
+This public repository contains documentation, examples and notebooks; those materials are MIT-licensed unless otherwise noted. The Farinam Lab software from version 0.5.0 is distributed under the [Proprietary Free-Use License](https://farinamfoghi.github.io/farinam-lab-docs/SOFTWARE-LICENSE/), including free personal, educational, research and commercial use of official unmodified wheels. Previously granted MIT rights remain intact. Fonts retain their separate licenses.
 
-## What you can do
-
-- **Explain values:** automatic marks, explicit highlights and templates; bounded annotation placement.
-- **Add context:** benchmark lines, date events, ranges, compact units and readable titles.
-- **Trace outliers:** source IDs and counts when the actual plotted subset is verified.
-- **Compose dashboards:** one-based grids and named mosaics; figure titles, shared legends and export.
-- **Switch presentation:** light/dark themes, clean/story/eda/paper presets, RTL support.
-- **Explore interactively:** convert supported rendered geometry to Plotly, preserving values and using WebGL for sufficiently large scatter charts.
-
-![Dark mosaic with masked heatmap, bar and time series](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/mosaic_dark_dashboard.png)
-
-![Static browser-rendered Plotly preview of interactive scatter and box](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/interactive_bridge_preview.png)
-
-
-The PNG is a static preview. Try real hover and zoom in the [interactive notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb).
-
-## Choose the right tool
-
-| Workflow | Best fit |
-|---|---|
-| Raw Matplotlib/Seaborn | Full control over your marks, custom geometry and bespoke design |
-| adjustText | Reposition existing Matplotlib text labels |
-| Matplotlib-to-Plotly conversion | Translate supported rendered geometry to an interactive representation |
-| Farinam Lab | Apply chart-aware marks, source-aware reports, styling and optional Plotly conversion to native objects |
-
-No converter handles every artist. Violin, polar, 3D and dendrogram geometry are not supported by the interactive bridge. Native static plotting remains available. Plotly label layout is not identical to Matplotlib, and source facts cannot be reconstructed if they are absent.
-
-## Learn
-
-- [Quickstart · English](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/QUICKSTART.md) · [فارسی](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/QUICKSTART.fa.md)
-- [Complete API](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/API.md) · [15 recipes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/COOKBOOK.md)
-- [Interactive bridge and limits](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/interactive-bridge.md)
-- [Native chart gallery](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/guides/native-gallery.md)
-- [Quickstart notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Interactive notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
-- [Release notes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/RELEASE_0.7.0.md) · [Issues](https://github.com/farinamfoghi/farinam-lab-docs/issues)
-
-Farinam Lab v0.5.0+ is distributed under the [Proprietary Free-Use License](docs/SOFTWARE-LICENSE.md); bundled font assets use OFL-1.1. Prior MIT rights remain unchanged. Built by Farinam Foghi.
-
-## Intelligent Top/Bottom ranking
-
-```python
-g = sns.barplot(data=df, x="Location", y="Temperature", hue="Crop")
-g.fl.setup(hue_include=["Rice", "Coffee"], top=5, top_labels=3)
-```
-
-[Ranking and direct outlier commands](docs/RELEASE_0.7.0.md) · [Executable example](examples/intelligent-ranking.ipynb)
-
-![Native median barplot](docs/images/intelligent-ranking/median-before.png)
-![Selected median barplot](docs/images/intelligent-ranking/median-after.png)
+Farinam Lab runs locally; it does not automatically transmit your data. Copyright © 2026 Farinam Foghi.

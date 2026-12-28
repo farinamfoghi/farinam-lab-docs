@@ -5,6 +5,7 @@ on:
     paths:
       - "docs/**"
       - mkdocs.yml
+      - "hooks/**"
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:

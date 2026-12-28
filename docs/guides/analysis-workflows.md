@@ -49,8 +49,8 @@ Keep one half of a correlation matrix because the other half repeats the same co
 
 ```python
 matrix = sales[["Revenue", "Cost", "Returns", "WaitDays"]].corr(method="spearman")
-g = sns.heatmap(matrix)
-g.fl.setup(mask_upper=True)
+ax = sns.heatmap(matrix)
+ax.fl.setup(mask_upper=True)
 plt.show()
 ```
 
@@ -61,7 +61,7 @@ plt.show()
 Use Pearson for linear association; Spearman for monotonic rank association; Kendall for concordance of ranks. Choose the coefficient for the question, not the most impressive value. The shortcut selects numeric columns automatically; select a subset yourself when needed.
 
 ```python
-g = fl.corr(sales[["Revenue", "Cost", "Returns", "WaitDays"]],
+ax = fl.corr(sales[["Revenue", "Cost", "Returns", "WaitDays"]],
             method="pearson", triangle="upper", hide_diagonal=True)
 plt.show()
 ```
@@ -73,12 +73,12 @@ plt.show()
 First inspect all five category estimates. Then keep the two highest and one lowest mean revenue estimates. These are rendered means, not individual order records. Seaborn's estimator remains unchanged.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(title="All regions: mean revenue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(title="All regions: mean revenue")
 plt.show()
 
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top=2, bottom=1, title="Two highest and one lowest")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top=2, bottom=1, title="Two highest and one lowest")
 plt.show()
 ```
 
@@ -91,8 +91,8 @@ plt.show()
 Use top_labels/bottom_labels when the reader still needs to see every region. Only automatic numerical evidence is prioritized; labels may be fewer if space is limited. Do not confuse this with filtering bars.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top_labels=2, bottom_labels=1, highlight=True)
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top_labels=2, bottom_labels=1, highlight=True)
 plt.show()
 ```
 
@@ -103,12 +103,12 @@ plt.show()
 Use hue_include for known groups or top_hue/bottom_hue to rank groups from the original observations. Here channels are ranked by the sum of Revenue; within_hue then selects two rendered region bars per retained channel. Group totals are not the same as averages of bar heights.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
-g.fl.setup(top_hue=2, hue_rank_by="sum", top=2, rank_scope="within_hue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
+ax.fl.setup(top_hue=2, hue_rank_by="sum", top=2, rank_scope="within_hue")
 plt.show()
 
-g = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
-g.fl.setup(hue_include=["Online", "Store"], top_labels=1, rank_scope="within_hue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
+ax.fl.setup(hue_include=["Online", "Store"], top_labels=1, rank_scope="within_hue")
 plt.show()
 ```
 
@@ -121,8 +121,8 @@ plt.show()
 Keep the entire monthly line. Highlight the highest plotted monthly estimate. Use hue selection only when the series identities and metric are unambiguous.
 
 ```python
-g = sns.lineplot(data=sales, x="Month", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top_labels=1, highlight=True)
+ax = sns.lineplot(data=sales, x="Month", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top_labels=1, highlight=True)
 plt.show()
 ```
 
@@ -134,12 +134,12 @@ With a named DataFrame plotted after import, the source-row report can be verifi
 
 ```python
 before = orders.copy(deep=True)
-g = sns.boxplot(data=orders, y="DeliveryDays")
-g.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
+ax = sns.boxplot(data=orders, y="DeliveryDays")
+ax.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
 plt.show()
 
-g = sns.boxplot(data=orders, y="Quantity")
-g.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
+ax = sns.boxplot(data=orders, y="Quantity")
+ax.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
 plt.show()
 
 registry = fl.outliers(dataset_id="training-orders-v1")
@@ -182,21 +182,21 @@ fl.outliers(dataset_id="training-orders-v1", summary=True)
 | Rank hue groups using source totals/means/medians/counts | `top_hue=2, hue_rank_by="sum"` or `bottom_hue=1, hue_rank_by="mean"` |
 | Rank independently by hue or x | `rank_scope="within_hue"` or `rank_scope="within_x"` |
 
-Choose Seaborn's estimator first, e.g. mean or sum. Farinam Lab does not re-estimate the bars. Use `g.fl.reset()` or a new setup call without ranking to restore the full plot. Ties follow original plotted order; overlapping top and bottom selections are included only once.
+Choose Seaborn's estimator first, e.g. mean or sum. Farinam Lab does not re-estimate the bars. Use `ax.fl.reset()` or a new setup call without ranking to restore the full plot. Ties follow original plotted order; overlapping top and bottom selections are included only once.
 
 ## Quick command reference
 
 | Command | Result |
 |---|---|
-| `g.fl.setup(outliers="view")` | Show verified outliers from this chart, without registering them |
-| `g.fl.setup(outliers="add")` | Register silently; no widget |
-| `g.fl.setup(outliers="registry")` | Display the consolidated registry |
-| `g.fl.setup(outliers="summary")` | Display a registry summary |
-| `g.fl.outliers()` | Actual chart-level outlier DataFrame |
+| `ax.fl.setup(outliers="view")` | Show verified outliers from this chart, without registering them |
+| `ax.fl.setup(outliers="add")` | Register silently; no widget |
+| `ax.fl.setup(outliers="registry")` | Display the consolidated registry |
+| `ax.fl.setup(outliers="summary")` | Display a registry summary |
+| `ax.fl.outliers()` | Actual chart-level outlier DataFrame |
 | `fl.outliers(min_count=2)` | Registered observations with at least two flagged variables |
-| `g.fl.reset()` | Restore chart appearance; does not clear the registry |
+| `ax.fl.reset()` | Restore chart appearance; does not clear the registry |
 
-To register a subset, use `g.fl.setup(outliers="add", outlier_rows=[0])`. The zero-based position refers to the chart outlier table, not the source index.
+To register a subset, use `ax.fl.setup(outliers="add", outlier_rows=[0])`. The zero-based position refers to the chart outlier table, not the source index.
 
 ### Persistence and export
 

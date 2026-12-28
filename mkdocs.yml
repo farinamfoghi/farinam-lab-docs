@@ -1,10 +1,13 @@
 site_name: Farinam Lab
 site_url: https://farinamfoghi.github.io/farinam-lab-docs/
-site_description: Chart-first visual analytics for Python notebooks
+site_description: Turn Seaborn and Matplotlib plots into decision-ready charts in one line.
 repo_url: https://github.com/farinamfoghi/farinam-lab-docs
 repo_name: farinamfoghi/farinam-lab-docs
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
   features:
   - navigation.tabs
   - navigation.sections
@@ -14,18 +17,19 @@ theme:
   - search.highlight
   palette:
   - scheme: default
-    primary: teal
-    accent: teal
+    primary: custom
+    accent: custom
     toggle:
       icon: material/weather-night
       name: Switch to dark
   - scheme: slate
-    primary: teal
-    accent: teal
+    primary: custom
+    accent: custom
     toggle:
       icon: material/weather-sunny
       name: Switch to light
 markdown_extensions:
+- attr_list
 - md_in_html
 - tables
 - admonition
@@ -34,22 +38,26 @@ markdown_extensions:
 - pymdownx.tabbed
 extra_css:
 - extra.css
+hooks:
+- hooks/rtl.py
 nav:
 - Home: index.md
 - Learn:
-  - Practical analysis workflows (0.7.0): guides/analysis-workflows.md
-  - آموزش عملی نسخهٔ ۰.۷.۰: guides/analysis-workflows.fa.md
-  - Visual Step-by-Step Tutorial: TUTORIAL.md
-  - Helper Functions (visual): HELPERS.md
-  - توابع کمکی (تصویری): HELPERS.fa.md
-  - آموزش تصویری قدم‌به‌قدم: TUTORIAL.fa.md
-  - 120 seconds: guides/120-seconds.md
-  - فارسی: guides/120-seconds.fa.md
-  - Example data: guides/data.md
-  - Quickstart: QUICKSTART.md
-  - Cookbook: COOKBOOK.md
-  - Interactive bridge: interactive-bridge.md
-  - راهنمای نصب: QUICKSTART.fa.md
+  - English:
+    - Quickstart: QUICKSTART.md
+    - Practical analysis workflows (0.7.0): guides/analysis-workflows.md
+    - Visual Step-by-Step Tutorial: TUTORIAL.md
+    - Helper Functions (visual): HELPERS.md
+    - 120 seconds: guides/120-seconds.md
+    - Cookbook: COOKBOOK.md
+    - Interactive bridge: interactive-bridge.md
+    - Example data: guides/data.md
+  - فارسی:
+    - راهنمای نصب: QUICKSTART.fa.md
+    - آموزش عملی نسخهٔ ۰.۷.۰: guides/analysis-workflows.fa.md
+    - آموزش تصویری قدم‌به‌قدم: TUTORIAL.fa.md
+    - توابع کمکی (تصویری): HELPERS.fa.md
+    - شروع در ۱۲۰ ثانیه: guides/120-seconds.fa.md
 - Gallery:
   - Native gallery: guides/native-gallery.md
   - All examples: gallery/index.md
@@ -174,16 +182,13 @@ nav:
 - Project:
   - Official identity and attribution: BRAND.md
   - Software license: SOFTWARE-LICENSE.md
-  - Benchmark: BENCHMARK.md
-  - Comparison: COMPETITIVE_REVIEW.md
-  - Website integration: WEBSITE.md
   - Release 0.7.0: RELEASE_0.7.0.md
   - Release 0.6.0: RELEASE_0.6.0.md
   - Release 0.5.0: RELEASE_0.5.0.md
   - Release 0.4.2: RELEASE_0.4.2.md
   - Release 0.4.1: RELEASE_0.4.1.md
   - Release 0.4.0: RELEASE_0.4.0.md
-  - Release 0.3.1: RELEASE_0.3.1.md
   - Release 0.3.2: RELEASE_0.3.2.md
+  - Release 0.3.1: RELEASE_0.3.1.md
   - Release 0.3.0: RELEASE_0.3.0.md
   - Release 0.2.1: RELEASE_0.2.1.md

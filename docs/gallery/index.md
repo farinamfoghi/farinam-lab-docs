@@ -1,4 +1,6 @@
-# Example gallery
+# Legacy wrapper gallery
+
+For new native Seaborn and Matplotlib code, start in the [native gallery](../guides/native-gallery.md). The examples on this page use the backward-compatible Farinam notebook wrappers (not ordinary Seaborn imports).
 
 Every example below was executed with reproducible synthetic data. [Setup once](../guides/data.md). Click a chart for code, outputs, semantics and the native parameter list when applicable.
 

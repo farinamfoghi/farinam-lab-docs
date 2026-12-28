@@ -19,3 +19,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Scope: this MIT license applies to original documentation, guides, examples and
+notebooks in this public documentation repository, except separately licensed
+material (for example, fonts). It does not license the proprietary Farinam Lab
+software distributed from version 0.5.0 onward under its Free-Use License.
+Previously granted MIT rights for earlier software releases remain unchanged.

@@ -49,8 +49,8 @@ sales.head()
 
 ```python
 matrix = sales[["Revenue", "Cost", "Returns", "WaitDays"]].corr(method="spearman")
-g = sns.heatmap(matrix)
-g.fl.setup(mask_upper=True)
+ax = sns.heatmap(matrix)
+ax.fl.setup(mask_upper=True)
 plt.show()
 ```
 
@@ -61,7 +61,7 @@ plt.show()
 Pearson برای ارتباط خطی، Spearman برای ارتباط یکنواخت بر اساس رتبه، و Kendall برای هم‌خوانی رتبه‌هاست. روش را با سؤال تحلیل انتخاب کن. میان‌بر ستون‌های عددی را انتخاب می‌کند؛ برای حذف شناسه یا سایر ستون‌های نامرتبط، خودت زیرمجموعهٔ ستون‌ها را بده.
 
 ```python
-g = fl.corr(sales[["Revenue", "Cost", "Returns", "WaitDays"]],
+ax = fl.corr(sales[["Revenue", "Cost", "Returns", "WaitDays"]],
             method="pearson", triangle="upper", hide_diagonal=True)
 plt.show()
 ```
@@ -73,12 +73,12 @@ plt.show()
 ابتدا میانگین درآمد هر پنج منطقه را ببین. سپس فقط دو میانگین بیشترین و یک میانگین کمترین را نگه دار. انتخاب بر اساس مقدار رسم‌شده است، نه سفارش‌های خام. تابع تجمیع Seaborn (estimator) تغییر نمی‌کند.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(title="All regions: mean revenue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(title="All regions: mean revenue")
 plt.show()
 
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top=2, bottom=1, title="Two highest and one lowest")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top=2, bottom=1, title="Two highest and one lowest")
 plt.show()
 ```
 
@@ -91,8 +91,8 @@ plt.show()
 اگر همهٔ مناطق باید دیده شوند، از top_labels و bottom_labels استفاده کن. همهٔ ستون‌ها باقی می‌مانند و فقط برچسب‌های موردنظر اولویت می‌گیرند. در صورت کمبود فضا ممکن است تعداد برچسب‌ها کمتر باشد.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top_labels=2, bottom_labels=1, highlight=True)
+ax = sns.barplot(data=sales, x="Region", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top_labels=2, bottom_labels=1, highlight=True)
 plt.show()
 ```
 
@@ -103,12 +103,12 @@ plt.show()
 برای انتخاب چند گروه مشخص hue_include و برای رتبه‌بندی گروه‌ها top_hue یا bottom_hue را به کار ببر. اینجا مجموع درآمد هر کانال معیار انتخاب است؛ within_hue سپس دو ستون برتر هر کانال منتخب را نگه می‌دارد. جمع داده‌های اصلی با میانگین ارتفاع ستون‌ها یکی نیست.
 
 ```python
-g = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
-g.fl.setup(top_hue=2, hue_rank_by="sum", top=2, rank_scope="within_hue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
+ax.fl.setup(top_hue=2, hue_rank_by="sum", top=2, rank_scope="within_hue")
 plt.show()
 
-g = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
-g.fl.setup(hue_include=["Online", "Store"], top_labels=1, rank_scope="within_hue")
+ax = sns.barplot(data=sales, x="Region", y="Revenue", hue="Channel", estimator="sum", errorbar=None)
+ax.fl.setup(hue_include=["Online", "Store"], top_labels=1, rank_scope="within_hue")
 plt.show()
 ```
 
@@ -121,8 +121,8 @@ plt.show()
 کل روند ماهانه را نگه دار؛ فقط مقدار بالاتر را با برچسب برجسته کن. اگر شناسهٔ گروه‌ها و معیار روشن باشد، انتخاب hue نیز روی نمودار خطی کاربرد دارد.
 
 ```python
-g = sns.lineplot(data=sales, x="Month", y="Revenue", estimator="mean", errorbar=None)
-g.fl.setup(top_labels=1, highlight=True)
+ax = sns.lineplot(data=sales, x="Month", y="Revenue", estimator="mean", errorbar=None)
+ax.fl.setup(top_labels=1, highlight=True)
 plt.show()
 ```
 
@@ -134,12 +134,12 @@ plt.show()
 
 ```python
 before = orders.copy(deep=True)
-g = sns.boxplot(data=orders, y="DeliveryDays")
-g.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
+ax = sns.boxplot(data=orders, y="DeliveryDays")
+ax.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
 plt.show()
 
-g = sns.boxplot(data=orders, y="Quantity")
-g.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
+ax = sns.boxplot(data=orders, y="Quantity")
+ax.fl.setup(dataset_id="training-orders-v1", id_col="ID", outliers="add")
 plt.show()
 
 registry = fl.outliers(dataset_id="training-orders-v1")
@@ -182,21 +182,21 @@ fl.outliers(dataset_id="training-orders-v1", summary=True)
 | گروه‌ها بر اساس مجموع / میانگین / میانه / تعداد رتبه‌بندی شوند | `top_hue=2, hue_rank_by="sum"` یا `bottom_hue=1, hue_rank_by="mean"` |
 | رتبه‌بندی در هر Hue یا هر x جداگانه باشد | `rank_scope="within_hue"` یا `rank_scope="within_x"` |
 
-برای مقایسهٔ مقدارهای واقعی ستون‌ها، اول estimator را تعیین کن (مثلاً mean یا sum). Farinam Lab تخمین Seaborn را دوباره محاسبه نمی‌کند. برای رسم همهٔ ستون‌ها بدون رتبه‌بندی، `g.fl.reset()` یا اجرای مجدد `g.fl.setup()` کافی است. در صورت تساوی رتبه‌ها، ترتیب اصلی نمودار تعیین‌کننده است؛ دسته‌ای دوباره نمایش داده نمی‌شود.
+برای مقایسهٔ مقدارهای واقعی ستون‌ها، اول estimator را تعیین کن (مثلاً mean یا sum). Farinam Lab تخمین Seaborn را دوباره محاسبه نمی‌کند. برای رسم همهٔ ستون‌ها بدون رتبه‌بندی، `ax.fl.reset()` یا اجرای مجدد `ax.fl.setup()` کافی است. در صورت تساوی رتبه‌ها، ترتیب اصلی نمودار تعیین‌کننده است؛ دسته‌ای دوباره نمایش داده نمی‌شود.
 
 ## فرمان‌های سریع
 
 | دستور | نتیجه |
 |---|---|
-| `g.fl.setup(outliers="view")` | جدول داده‌های پرت همان نمودار، بدون افزودن به رجیستری |
-| `g.fl.setup(outliers="add")` | ثبت بی‌سروصدا در رجیستری؛ بدون Widget |
-| `g.fl.setup(outliers="registry")` | نمایش رجیستری تجمیعی |
-| `g.fl.setup(outliers="summary")` | نمایش خلاصهٔ رجیستری |
-| `g.fl.outliers()` | DataFrame واقعی موارد پرت نمودار |
+| `ax.fl.setup(outliers="view")` | جدول داده‌های پرت همان نمودار، بدون افزودن به رجیستری |
+| `ax.fl.setup(outliers="add")` | ثبت بی‌سروصدا در رجیستری؛ بدون Widget |
+| `ax.fl.setup(outliers="registry")` | نمایش رجیستری تجمیعی |
+| `ax.fl.setup(outliers="summary")` | نمایش خلاصهٔ رجیستری |
+| `ax.fl.outliers()` | DataFrame واقعی موارد پرت نمودار |
 | `fl.outliers(min_count=2)` | مشاهدات ثبت‌شده با حداقل دو متغیر پرت |
-| `g.fl.reset()` | بازگردانی ظاهر نمودار؛ رجیستری پاک نمی‌شود |
+| `ax.fl.reset()` | بازگردانی ظاهر نمودار؛ رجیستری پاک نمی‌شود |
 
-برای انتخاب بخشی از جدول، `g.fl.setup(outliers="add", outlier_rows=[0])` سطر اول جدول `g.fl.outliers()` را ثبت می‌کند. این شماره، اندیس DataFrame اصلی نیست.
+برای انتخاب بخشی از جدول، `ax.fl.setup(outliers="add", outlier_rows=[0])` سطر اول جدول `ax.fl.outliers()` را ثبت می‌کند. این شماره، اندیس DataFrame اصلی نیست.
 
 ### نگهداری و خروجی گرفتن
 
