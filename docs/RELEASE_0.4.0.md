@@ -19,4 +19,4 @@ No original pie totals, raw estimates, or unverified source IDs are invented.
 3D, polar, dendrogram, non-rectangular/custom and other unsupported geometries raise clear errors.
 Browser rendering is not a pixel-identical clone of Matplotlib; annotation reflow during zoom is not guaranteed.
 
-See [the bridge guide](interactive-bridge.md) and [the new regression tests](https://github.com/farinamfoghi/farinam-lab-docs/blob/v0.4.0/tests/test_interactive_bridge.py).
+See [the bridge guide](interactive-bridge.md) and [the runnable interactive notebook](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb).

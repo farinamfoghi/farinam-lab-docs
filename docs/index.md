@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Farinam Lab
 
 ## Turn Seaborn & Matplotlib plots into decision-ready charts in one line.

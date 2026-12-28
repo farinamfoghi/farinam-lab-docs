@@ -27,3 +27,6 @@ article[dir="rtl"] .highlight, article[dir="rtl"] .highlighttable { direction: l
 article[dir="rtl"] ul, article[dir="rtl"] ol { padding-inline-start: 1.2em; }
 article[dir="rtl"] .md-typeset__table { direction: rtl; }
 article[dir="rtl"] table th, article[dir="rtl"] table td { text-align: start; }
+
+article[dir="rtl"] blockquote { border-left: 0; border-inline-start: .2rem solid var(--md-default-fg-color--lightest); margin-inline: 0; padding-inline: .8rem 0; }
+.md-content__inner:has(.grid.cards) { max-width: 55rem; margin-inline: auto; }
