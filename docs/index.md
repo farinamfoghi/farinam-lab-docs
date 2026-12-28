@@ -1,5 +1,8 @@
 # Farinam Lab
 
+**New in 0.7.0:** [Practical English guide](guides/analysis-workflows.md) · [آموزش عملی فارسی](guides/analysis-workflows.fa.md) · [What changed](RELEASE_0.7.0.md).
+
+
 > This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
 
 
@@ -32,12 +35,12 @@ nemodar.fl.setup()
 
 | Goal | Start |
 |---|---|
-| Rank and compare | [Bar charts](gallery/control-top-focus.md) |
+| Rank and compare | [Native Top / Bottom and Hue selection](guides/analysis-workflows.md) |
 | Track change | [Line plots](gallery/sns-lineplot.md) |
 | Understand distributions | [Histogram](gallery/control-density.md) |
-| Review outliers and IDs | [Boxplot](gallery/sns-boxplot.md) |
+| Review outliers and IDs | [One-command register and review](guides/analysis-workflows.md) |
 | Compare features | [Panel grids](gallery/control-panels.md) |
-| Explore relationships | [Scatter and correlation](gallery/sns-scatterplot.md) |
+| Explore relationships | [Correlation matrix](guides/analysis-workflows.md) · [Scatter](gallery/sns-scatterplot.md) |
 | Create interactive views | [Plotly](gallery/px-line.md) |
 
 ## Reference

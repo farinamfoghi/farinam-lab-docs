@@ -1,5 +1,8 @@
 # Explain variability and source outliers
 
+> Native 0.7.0: `g = sns.boxplot(data=df, y="revenue")`, then `g.fl.setup(outliers="add")` adds verified rows silently; `fl.outliers()` returns a consolidated registry. [Review workflow](../guides/analysis-workflows.md). The older independent IQR helper calculates candidates only; it does not register them.
+
+
 Median, quartiles and verified outliers explain the distribution. Candidates are not automatically errors.
 
 ## Example

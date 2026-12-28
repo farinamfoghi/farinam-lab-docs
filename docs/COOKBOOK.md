@@ -1,5 +1,8 @@
 # Cookbook – 15 executable recipes
 
+> **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
+
+
 Every recipe is self-contained and uses synthetic data. Install with `python -m pip install -U "farinam-lab[plotly,stats,rtl]"`.
 
 ## 1. Executive KPI bar

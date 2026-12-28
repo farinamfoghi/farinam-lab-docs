@@ -36,3 +36,15 @@ The auto scatter threshold is 50 observations per panel, 15 in narrow panels, 4 
 The automatic sizing policy covers the Seaborn axes-level wrappers (including violin, boxen and rug), figure-level relplot/displot/catplot/lmplot/jointplot/clustermap/pairplot; the pyplot line/scatter/bar/hist wrappers and layout-only pie/box/violin/image/mesh/hexbin/stem/step/errorbar/stack/fill functions; and the supported Plotly Express wrappers. Sizes reflect chart role, categories, label length, orientation, facets and series within configurable bounds. Explicit native dimensions are not overridden. Unknown native functions and arbitrary custom artists are passed through, not claimed to be adaptively optimized.
 
 Named-column axes-level Seaborn boxplots on linear metric scales get verified statistics and every outlier source identifier. Plotly browser-computed boxes and faceted Seaborn boxes do not automatically infer IDs; the independent `boxplot_report` helper is available instead. Companion detail tables are opt-in and collapsed, never automatically emitted. Small boxes show verified source IDs, counts, quartiles and whiskers as direct callouts when layout permits.
+
+## Version 0.7.0 analysis controls
+
+| Control | Supported scope | Semantic boundary |
+|---|---|---|
+| Correlation / axis masks | Native Seaborn heatmaps | Recognition requires symmetric labeled numeric matrix; explicit options and existing masks preserved. |
+| Native top/bottom | Ordinal categorical bar/count geometry | Rank rendered finite estimates; no Other, no re-estimation. |
+| Top/bottom labels | Native bar/count/line/scatter | Keep all currently visible geometry; fewer labels may fit. |
+| Hue filtering/ranking | Uniquely identifiable categorical bar/count/line/scatter series | Require verified source and metric when ranking hue; no weighted/continuous/ambiguous inference. |
+| Outlier registration | Named source Seaborn axes-level boxplot with linear metric scale and verified statistics | One registry row per observation; no data deletion or cleaning; command path without widgets. |
+
+[Worked examples and troubleshooting](guides/analysis-workflows.md).

@@ -1,5 +1,8 @@
 # شروع سریع Farinam Lab
 
+> **نسخهٔ ۰٫۷٫۰:** [آموزش عملی نسخهٔ ۰٫۷٫۰](guides/analysis-workflows.fa.md)؛ همبستگی، Top/Bottom، انتخاب Hue و رجیستری داده‌های پرت بدون Widget.
+
+
 در ترمینال یا نوت‌بوک، آخرین نسخهٔ پایدار را نصب کنید.
 
 ```bash
@@ -109,3 +112,18 @@ plt.show()
 ```
 
 [API](API.md) · [Cookbook](COOKBOOK.md) · [Interactive guide](interactive-bridge.md)
+
+## 7. امکانات جدید نسخهٔ ۰٫۷٫۰
+
+برای کار با دادهٔ خودت، متغیر نمودار را از Seaborn بگیر و یکی از دستورهای زیر را متناسب با نوع نمودار اجرا کن.
+
+```python
+g = sns.barplot(data=df, x="region", y="revenue")
+g.fl.setup(top=2)
+
+g = sns.boxplot(data=df, x="region", y="revenue")
+g.fl.setup(outliers="add", id_col="id")
+fl.outliers()
+```
+
+[آموزش عملی نسخهٔ ۰٫۷٫۰](guides/analysis-workflows.fa.md)

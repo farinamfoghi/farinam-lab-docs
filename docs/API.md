@@ -51,9 +51,28 @@ Native accessor, grid, session and analysis functions. For chart-specific semant
 | `stats` | `False` | `stats=True` | Correlation, regression, or supported source-aware group tests. |
 | `pct` | `False` | `pct=True` | Rendered shares for compatible nonnegative values. |
 | `pct_change` | `False` | `pct_change=True` | Start/end change, one series or explicit focus. |
-| `diff` | `False` | `diff=True` | Paired difference for compatible grouped hue bars. |
+| `diff` | `False` | `diff=True` | Difference between displayed group estimates; not paired raw-data inference. |
 | `sort` | `None` | `sort="desc"` | Sort simple bars by value. Asc/desc/True. |
-| `mask_upper` | `False` | `mask_upper=True` | Mask the upper triangle of a heatmap. |
+| `mask_upper` | `False` | `mask_upper=True` | Mask upper triangle (cells and owned labels). |
+| `mask_lower` | `False` | `mask_lower=True` | Mask lower triangle. |
+| `hide_diagonal` | `False` | `hide_diagonal=True` | Mask diagonal too. |
+| `correlation` | `"auto"` | `correlation=True` | Force or disable correlation defaults. |
+| `dataset_id` | `None` | `dataset_id="orders"` | Stable dataset identity for registry. |
+| `outlier_actions` | `False` | `outlier_actions=True` | Optional widget controls only. |
+| `outliers` | `None` | `outliers="add"` | add/view/registry/summary; direct action without widgets. |
+| `outlayers` | `None` | `outlayers="add to data frame"` | Accepted alias; prefer outliers. |
+| `outlier_rows` | `None` | `outlier_rows=[0]` | Zero-based chart outlier table positions, only with add. |
+| `top` | `None` | `top=5` | Highest N finite rendered bars. |
+| `bottom` | `None` | `bottom=5` | Lowest N finite rendered bars. |
+| `top_labels` | `None` | `top_labels=3` | Label highest N observations without filtering them. |
+| `bottom_labels` | `None` | `bottom_labels=2` | Label lowest N observations. |
+| `highlight` | `False` | `highlight=True` | Emphasize selected ranked labels. |
+| `hue_include` | `None` | `hue_include=["Online","Store"]` | Include named hue groups. |
+| `hue_exclude` | `None` | `hue_exclude=["Partner"]` | Exclude named hue groups. |
+| `top_hue` | `None` | `top_hue=2` | Highest N hue groups. |
+| `bottom_hue` | `None` | `bottom_hue=1` | Lowest N hue groups. |
+| `hue_rank_by` | `None` | `hue_rank_by="sum"` | Source mean/sum/count/median; None only when estimator inference is safe. |
+| `rank_scope` | `"global"` | `rank_scope="within_hue"` | global/within_hue/within_x buckets for category and label ranking. |
 | `show_n` | `'auto'` | `show_n=True` | Display verified observation counts where supported. |
 | `data` | `None` | `data=df` | Bind actual source data to the plotted geometry. |
 | `id_col` | `None` | `id_col="id"` | Source row identifier, when matching source is provided. |
@@ -61,7 +80,7 @@ Native accessor, grid, session and analysis functions. For chart-specific semant
 | `x` | `None` | `x="region"` | Source x column to clarify matching. |
 | `y` | `None` | `y="revenue"` | Source y column to clarify matching. |
 | `hue` | `None` | `hue="channel"` | Source hue column to clarify matching. |
-| `whis` | `1.5` | `whis=1.5` | Actual boxplot whisker rule; must match native plot. |
+| `whis` | `None` | `whis=1.5` | Actual boxplot whisker rule; must match native plot. |
 | `font` | `None` | `font="DejaVu Sans"` | Preferred installed font; fallback if unavailable. |
 | `interactive` | `False` | `interactive=True` | Convert supported Matplotlib geometry to a new Plotly figure; default False returns native object. |
 
@@ -91,6 +110,8 @@ plt.show()
 | `chart.fl.setup(**options)` | Enhance native object; returns same object except interactive=True. |
 | `chart.fl.reset()` | Restore accessor-managed appearance and remove its owned artists. |
 | `chart.fl.report()` | Mark report, verified BoxplotReport or per-panel report. |
+| `chart.fl.outliers()` | Verified chart-level source-row detections as a DataFrame. |
+| `chart.fl.add_outliers(rows=None)` | Register all or selected chart table positions and return consolidated registry. |
 | `chart.fl.insights()` | Auto-draw when needed, then return structured evidence; use .to_markdown() or .to_dict(). |
 | `chart.fl.save(path, preset=None, theme="current", dpi=None)` | Export, restoring display appearance afterward. |
 | `chart.fl.to_plotly(close_mpl=False)` | Convert supported native geometry, retaining original unless opted out. |
@@ -234,3 +255,25 @@ For axes-level Seaborn calls use named-column lists on one axis, categorical
 estimator; explicitly focused categories remain alongside top k. Weighted ranking requires prior explicit aggregation. Percent changes
 with a zero baseline raise. `diff` compares displayed hue estimates, not
 matched individual observations. A date event or time range on x is supported. Histogram/KDE references and units correspond to the distribution data axis, not the frequency axis. Focused multi-series line percentage change is supported.
+
+## Correlation and outlier review
+
+See [0.6.0 upgrade](RELEASE_0.6.0.md) for `fl.corr`, `g.fl.outliers`, `g.fl.add_outliers`, consolidated registry, and review and persistence APIs.
+
+## Intelligent ranking and direct outlier commands
+
+See [0.7.0 upgrade](RELEASE_0.7.0.md) for all ranking options and `g.fl.setup(outliers="add")` (silent registration), `view`, `registry`, and `summary`.
+
+## Correlation and central outlier registry (0.7.0)
+
+```python
+fl.corr(df, method="pearson", triangle="lower", *, hide_diagonal=False, ax=None, **kwargs)
+fl.outliers(*, dataset_id=None, min_count=1, view="rows", summary=False, export=None)
+fl.review_outlier(dataset_id, row_key, *, status=None, notes=None)
+fl.configure_outliers(path=None)
+fl.clear_outliers(*, dataset_id=None)
+```
+
+The signatures above express the callable parameter contract, not executable calls containing a bare `*`. `corr` supports Pearson/Spearman/Kendall and lower/upper/full (None is also full). Explicit heatmap kwargs remain native. `outliers` gives one row per observation, or separate `view="details"` / `view="history"` detections; `summary=True` gives counts by dataset. `min_count` filters by distinct flagged variables. `export` writes CSV. Review status and notes do not change source data. `configure_outliers` opts into local JSON persistence; None disables writing, not the in-memory registry. `clear_outliers` explicitly clears registry records only (including persisted records if enabled); use with care.
+
+Verified source Boxplots and unique stable dataset/row IDs are required for cross-session identity. Details/history rows contain prefixed source fields. Legacy wrapper top/Other aggregation is not the native `.fl.setup(top=...)` contract.

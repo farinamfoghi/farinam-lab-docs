@@ -1,5 +1,8 @@
 # Request the complete outlier table
 
+> Native 0.7.0: `g = sns.boxplot(data=df, y="revenue")`, then `g.fl.setup(outliers="add")` adds verified rows silently; `fl.outliers()` returns a consolidated registry. [Review workflow](../guides/analysis-workflows.md). The older independent IQR helper calculates candidates only; it does not register them.
+
+
 show_report=True requests a notebook table; the full report remains accessible.
 
 ## Example

@@ -1,5 +1,8 @@
 # Farinam Lab
 
+**New in 0.7.0:** [Hands-on tutorial (English)](docs/guides/analysis-workflows.md) · [آموزش عملی فارسی](docs/guides/analysis-workflows.fa.md) · [Executable notebook](examples/analysis-workflows.ipynb).
+
+
 > This is the public documentation and example repository for Farinam Lab. From v0.5.0, the implementation is distributed as proprietary free-use binary wheels. The use of the tool and the sharing of user-created outputs are free, including commercial client work.
 
 
@@ -25,6 +28,23 @@ Keep your existing Seaborn, Matplotlib, Pandas and Plotly workflow. Import once,
 ![Identical sample data: native Seaborn versus Farinam Lab annotations and typography](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero_before_after.png)
 
 
+## Correlation and outlier review (0.7.0)
+
+```python
+import farinam_lab as fl
+import seaborn as sns
+
+g = sns.heatmap(df.corr(numeric_only=True))
+g.fl.setup(mask_upper=True)
+
+# Review source observations without changing the dataset.
+g = sns.boxplot(data=df, x="Location", y="Temperature")
+g.fl.setup(outliers="add")
+fl.outliers()
+```
+
+[Correlation and outlier guide](docs/RELEASE_0.6.0.md) · [Executable notebook](examples/correlation-outliers.ipynb)
+
 ## Install
 
 ```bash
@@ -35,7 +55,7 @@ python -m pip install -U farinam-lab
 python -m pip install -U "farinam-lab[plotly,stats,rtl]"
 ```
 
-Python 3.10+. In a notebook use `%pip install -U farinam-lab`, then restart the kernel if the package was previously imported. The distribution is `farinam-lab`; the Python import is `farinam_lab`. Use a supported CPython 3.10–3.14 environment and upgrade with `python -m pip install -U farinam-lab`. Historical releases have their original license; do not pin retired versions from PyPI.
+Supported CPython 3.10–3.14. In a notebook use `%pip install -U farinam-lab`, then restart the kernel if the package was previously imported. The distribution is `farinam-lab`; the Python import is `farinam_lab`. Use a supported CPython 3.10–3.14 environment and upgrade with `python -m pip install -U farinam-lab`. Historical releases have their original license; do not pin retired versions from PyPI.
 
 ## Try it in three steps
 
@@ -128,6 +148,18 @@ No converter handles every artist. Violin, polar, 3D and dendrogram geometry are
 - [Interactive bridge and limits](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/interactive-bridge.md)
 - [Native chart gallery](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/guides/native-gallery.md)
 - [Quickstart notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Interactive notebook](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
-- [Release notes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/RELEASE_0.5.0.md) · [Issues](https://github.com/farinamfoghi/farinam-lab-docs/issues)
+- [Release notes](https://github.com/farinamfoghi/farinam-lab-docs/blob/main/docs/RELEASE_0.7.0.md) · [Issues](https://github.com/farinamfoghi/farinam-lab-docs/issues)
 
 Farinam Lab v0.5.0+ is distributed under the [Proprietary Free-Use License](docs/SOFTWARE-LICENSE.md); bundled font assets use OFL-1.1. Prior MIT rights remain unchanged. Built by Farinam Foghi.
+
+## Intelligent Top/Bottom ranking
+
+```python
+g = sns.barplot(data=df, x="Location", y="Temperature", hue="Crop")
+g.fl.setup(hue_include=["Rice", "Coffee"], top=5, top_labels=3)
+```
+
+[Ranking and direct outlier commands](docs/RELEASE_0.7.0.md) · [Executable example](examples/intelligent-ranking.ipynb)
+
+![Native median barplot](docs/images/intelligent-ranking/median-before.png)
+![Selected median barplot](docs/images/intelligent-ranking/median-after.png)

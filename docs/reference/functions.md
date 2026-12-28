@@ -1,6 +1,6 @@
 # Public functions and records
 
-Exact signatures below are generated from the installed API. Every entry links to an executed example; common chart controls are documented [separately](controls.md). For return contracts also see the [concise API overview](../API.md).
+The legacy signatures below were generated from the installed API; the 0.7.0 additions are checked against the candidate public callable signatures. Every entry links to an executed example; common chart controls are documented [separately](controls.md). For return contracts also see the [concise API overview](../API.md).
 
 ## Point
 
@@ -633,3 +633,19 @@ grid(*args, rows=None, cols=None, row=None, col=None, share_x=False, share_y=Fal
 | `size` | See the linked example and native type signature. |
 
 [Native grid examples](../guides/native-gallery.md).
+
+## corr, outliers, review_outlier, configure_outliers, clear_outliers
+
+```python
+fl.corr(df, method="pearson", triangle="lower", *, hide_diagonal=False, ax=None, **kwargs)
+fl.outliers(*, dataset_id=None, min_count=1, view="rows", summary=False, export=None)
+fl.review_outlier(dataset_id, row_key, *, status=None, notes=None)
+fl.configure_outliers(path=None)
+fl.clear_outliers(*, dataset_id=None)
+```
+
+The signatures above express the callable parameter contract, not executable calls containing a bare `*`. `corr` supports Pearson/Spearman/Kendall and lower/upper/full (None is also full). Explicit heatmap kwargs remain native. `outliers` gives one row per observation, or separate `view="details"` / `view="history"` detections; `summary=True` gives counts by dataset. `min_count` filters by distinct flagged variables. `export` writes CSV. Review status and notes do not change source data. `configure_outliers` opts into local JSON persistence; None disables writing, not the in-memory registry. `clear_outliers` explicitly clears registry records only (including persisted records if enabled); use with care.
+
+Verified source Boxplots and unique stable dataset/row IDs are required for cross-session identity. Details/history rows contain prefixed source fields. Legacy wrapper top/Other aggregation is not the native `.fl.setup(top=...)` contract.
+
+Executed example: [analysis workflows](../guides/analysis-workflows.md).

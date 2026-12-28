@@ -1,5 +1,8 @@
 # Select the bottom categories
 
+> Legacy wrapper example: retains Other aggregation where applicable. Use [native ranking in 0.7.0](../guides/analysis-workflows.md) for `.fl.setup(top=...)` / `.fl.setup(bottom=...)` without Other.
+
+
 Negative top selects the lowest categories, plus explicit focus.
 
 ## Example

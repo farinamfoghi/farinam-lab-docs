@@ -1,5 +1,8 @@
 # Read a correlation matrix
 
+> For the current native heatmap workflow, import Farinam Lab first and use `sns.heatmap(matrix).fl.setup(mask_upper=True)` or `fl.corr(df, method="spearman", triangle="lower")`. See [executed correlation examples](../guides/analysis-workflows.md).
+
+
 Cells show signed correlations; masking the redundant triangle aids reading.
 
 ## Example

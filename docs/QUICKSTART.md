@@ -1,5 +1,8 @@
 # Quickstart
 
+> **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
+
+
 Learn the native accessor in six progressively richer steps.
 
 ```bash
@@ -109,3 +112,18 @@ plt.show()
 ```
 
 [API](API.md) · [Cookbook](COOKBOOK.md) · [Interactive guide](interactive-bridge.md)
+
+## 7. New in 0.7.0
+
+Use the native axis returned by Seaborn. Choose the appropriate setup control for each chart type.
+
+```python
+g = sns.barplot(data=df, x="region", y="revenue")
+g.fl.setup(top=2)
+
+g = sns.boxplot(data=df, x="region", y="revenue")
+g.fl.setup(outliers="add", id_col="id")
+fl.outliers()
+```
+
+[0.7.0 hands-on analysis workflows](guides/analysis-workflows.md)

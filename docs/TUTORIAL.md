@@ -1,5 +1,8 @@
 # Farinam Lab · Visual step-by-step tutorial
 
+> **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
+
+
 Start with a normal chart. Change one thing, see the real result, then move on. Follow the 28 primary images first; expand the small examples to see every named mode and input form. Verified against 0.4.2.
 
 **Install:** run `python -m pip install -U "farinam-lab[plotly,stats,rtl]"` in a terminal. In a notebook, use `%pip` and restart the kernel if needed. Run each example in its own cell. In a script, call `plt.show()` and `plt.close()` after each chart. Repeated setup replaces the previous accessor settings, so combine options you want to keep.

@@ -1,5 +1,8 @@
 # Helper functions — visual parameter guide
 
+> **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
+
+
 Each example changes or isolates one Farinam Lab argument or supported input form. Every PNG is produced from that exact cell on v0.4.2. For tabular/text results the image is the actual returned data or printed value; Plotly and Styler examples use their own browser renderer. Run the practice-data cell first. Examples are independent: reset session and layout options between cells when needed.
 
 Coverage includes public helper signatures, their Farinam-specific named modes and accepted meaningful input forms. Arbitrary numeric values, color names and format strings are represented by examples, not an infinite enumeration. Native **kwargs forwarded to Seaborn/Matplotlib/Plotly follow those libraries' APIs; the core tutorial already teaches Farinam's chart-control options.

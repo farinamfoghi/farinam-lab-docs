@@ -11,7 +11,7 @@ chart.fl.setup()  # returns the original Axes, not a wrapped chart
 
 [Executed native gallery](../guides/native-gallery.md) · [Quickstart](../QUICKSTART.md)
 
-`setup()` operates on a native Matplotlib Axes or Figure, Seaborn Grid (including JointGrid and ClusterGrid), Pandas Matplotlib plot, or Plotly Figure. It registers a read-only accessor without changing plotting functions or RC parameters at import time. Repeated setup replaces the preceding presentation changes.
+`setup()` operates on a native Matplotlib Axes or Figure, Seaborn Grid (including JointGrid and ClusterGrid), Pandas Matplotlib plot, or Plotly Figure. It registers a read-only accessor. Import before plotting so supported Seaborn calls can retain verified source bindings and explicit heatmap options; plotting estimates and native return types remain unchanged. Repeated setup replaces the preceding presentation changes.
 
 ## Signatures and examples
 
@@ -44,7 +44,17 @@ chart.fl.setup()  # returns the original Axes, not a wrapped chart
 | `stats` | `True` | Scatter correlation/regression or supported, verified group tests. |
 | `pct`, `pct_change`, `diff` | `True` | Nonnegative rendered shares, focused line start/end change, paired hue differences in supported charts. |
 | `sort` | `True`, `"asc"`, `"desc"` | Reorder simple bars without changing their values; omit unused categorical levels. |
-| `mask_upper` | `True` | Mask heatmap entries above its diagonal. |
+| `mask_upper`, `mask_lower`, `hide_diagonal` | Boolean (default False) | Compose with existing masks; hide cells and owned labels. |
+| `correlation` | `"auto"`, True, False | Recognize, force or disable correlation defaults. |
+| `top`, `bottom` | Positive integer or None | Rank finite rendered categorical bar/count values; preserve original estimates. |
+| `top_labels`, `bottom_labels` | Positive integer or None | Select numerical annotations; keep all currently visible observations. |
+| `highlight` | Boolean (default False) | Emphasize selected annotations. |
+| `hue_include`, `hue_exclude` | Group name or list/tuple of names | Retain/exclude identifiable categorical hue groups. |
+| `top_hue`, `bottom_hue`, `hue_rank_by` | Positive integer or None; mean/sum/count/median | Rank source hue groups by explicit or recoverable metric. |
+| `rank_scope` | global / within_hue / within_x | Ranking buckets for bars and labels. |
+| `dataset_id`, `id_col` | Stable dataset name; source ID column | Stable row identity for verified outlier review. |
+| `outliers`, `outlier_rows` | add/view/registry/summary/None; zero-based list or tuple | Direct outlier actions; add silently; optional subset of chart outlier table. |
+| `outlier_actions` | False or True | Opt-in widget actions only; not required. |
 | `show_n`, `data`, `id_col` | `"auto"`, `True`, `False`; `data=df`; `id_col="order_id"` | Verified source observations and source IDs, notably for boxes. |
 | `x`, `y`, `hue`, `whis` | source names and `whis=1.5` | Explicit source binding when axis labels are insufficient. Match the actual plotted subset and whisker rule. |
 
@@ -117,3 +127,7 @@ The differences compare the second displayed series with the first, by category;
 the report retains both values, absolute delta and relative lift. Raw
 box/violin group tests assume independent groups. Browser-rendered text
 positioning may differ with viewport size.
+
+## Version 0.7.0 workflows
+
+[0.7.0 hands-on analysis workflows](../guides/analysis-workflows.md). `chart.fl.outliers()` returns verified chart-level detections; `chart.fl.add_outliers(rows=None)` adds them to the central registry. Reset restores presentation only, not the registry. Re-run setup with desired options together, since repeated setup starts from original chart geometry.

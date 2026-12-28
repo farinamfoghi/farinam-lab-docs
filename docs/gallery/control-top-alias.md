@@ -1,5 +1,8 @@
 # Use the top_n spelling
 
+> Legacy wrapper example: retains Other aggregation where applicable. Use [native ranking in 0.7.0](../guides/analysis-workflows.md) for `.fl.setup(top=...)` / `.fl.setup(bottom=...)` without Other.
+
+
 top_n is a compatibility alias; never pass it together with top.
 
 ## Example

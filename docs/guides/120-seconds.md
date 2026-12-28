@@ -1,5 +1,8 @@
 # Farinam Lab in 120 seconds
 
+> **Version 0.7.0:** [0.7.0 hands-on analysis workflows](../guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
+
+
 ## Native 0.3 API
 
 Start with the exact native plotting function, then call the accessor. Use the [native gallery](native-gallery.md) for all new examples.

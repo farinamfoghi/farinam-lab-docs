@@ -1,6 +1,6 @@
 # Chart controls
 
-Farinam Lab maintains native plotting calls and return values. This page lists the added controls, not Seaborn's or Plotly's entire native API. The gallery documents each wrapped chart's native signature and links to the upstream parameter reference. Controls that require named source columns cannot infer raw records from artists.
+Farinam Lab maintains native plotting calls and return values. This page documents legacy wrapper controls (e.g. `fl.sns.barplot(..., top=2)`), not the separate native accessor introduced later. **For 0.7.0 native ranking, see [native accessor](native-accessor.md) and [analysis workflows](../guides/analysis-workflows.md).** Wrapper `top=-2` and Other aggregation are different from `.fl.setup(bottom=2)`, which filters rendered bars without Other. The gallery documents each wrapped chart's native signature and links to the upstream parameter reference. Controls that require named source columns cannot infer raw records from artists.
 
 | Control | Accepted values and behavior | Example |
 |---|---|---|

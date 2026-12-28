@@ -1,14 +1,20 @@
 # Launch kit — Farinam Lab
 
-These drafts are ready for review and posting; no community posts have been submitted automatically. Use the actual gallery images and links, not mockups.
+Historical 0.4.2 drafts are retained below for reference. Do not repost as current. No community posts have been submitted automatically. Use actual rendered images, verify PyPI availability, and receive approval before publishing external communications.
 
-## GitHub release / PyPI
+## 0.7.0 release copy (publish only after verified release)
+
+Farinam Lab 0.7.0 adds three notebook workflows: correlation heatmaps, native Top/Bottom and Hue ranking, and a verified outlier review registry. Plot with Seaborn, then apply one `.fl.setup()` call. Keep all data when highlighting important values, or retain top/bottom rendered categories without changing the estimator. Register chart-level outliers using `outliers="add"`, and review the consolidated DataFrame using `fl.outliers()`. No widget required.
+
+[Learn with actual outputs](guides/analysis-workflows.md) · [فارسی](guides/analysis-workflows.fa.md) · [License](SOFTWARE-LICENSE.md). Example graphs use synthetic observations; no production result is claimed.
+
+## Historical GitHub release / PyPI
 
 **Farinam Lab 0.4.2 — native charts, clearer documentation**
 
 A documentation patch built on 0.4.1. The default stays native Matplotlib/Seaborn; interactive conversion is opt-in. The 0.4.1 fix preserves categorical lines and their rendered confidence bands, hides Plotly legends when explicitly disabled, uses WebGL for sufficiently large scatter charts, avoids an unnecessary raster pass in eligible conversions, and caches heatmap colorscales.
 
-Start at https://github.com/farinamfoghi/farinam-lab and https://pypi.org/project/farinam-lab/. Install: `python -m pip install -U "farinam-lab[plotly,stats,rtl]"`.
+Start at https://github.com/farinamfoghi/farinam-lab-docs and https://pypi.org/project/farinam-lab/. Install: `python -m pip install -U "farinam-lab[plotly,stats,rtl]"`.
 
 ## Reddit — r/Python
 
@@ -50,6 +56,6 @@ Caption: I built Farinam Lab because my data analysis notebooks kept repeating t
 
 Subject: A native Python chart accessor for analytical context
 
-Farinam Lab is an open-source Python library for analysts using Seaborn, Matplotlib, Pandas and Plotly. It annotates actual rendered values, adds benchmark lines and date spans, verifies outlier IDs when source data is available, and composes native chart grids. The opt-in interactive bridge preserves supported rendered geometry; large numeric scatter plots use WebGL. It includes a reproducible cookbook and Colab notebooks rather than relying on external datasets.
+Farinam Lab is a proprietary free-use Python package (v0.5.0+) for analysts using Seaborn, Matplotlib, Pandas and Plotly. It annotates actual rendered values, adds benchmark lines and date spans, verifies outlier IDs when source data is available, and composes native chart grids. The opt-in interactive bridge preserves supported rendered geometry; large numeric scatter plots use WebGL. It includes a reproducible cookbook and Colab notebooks rather than relying on external datasets.
 
 Project: https://github.com/farinamfoghi/farinam-lab-docs
