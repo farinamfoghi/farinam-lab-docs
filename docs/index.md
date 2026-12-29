@@ -13,6 +13,10 @@ Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlat
 [Install from PyPI](https://pypi.org/project/farinam-lab/){ .md-button .md-button--primary }
 [Official product page](https://reasonandresult.com/research-and-tools/farinam-lab/){ .md-button }
 
+> **0.8 visual preview** · [Chart gallery](chart-catalog-v080.html) · [Visual advisor](hint-v080.html) · [Guide](guides/v080-preview.md) · [Notebook](downloads/v080.ipynb)
+>
+> These examples use 0.8.0rc4. The installation below provides the stable release, 0.7.0.
+
 ![Before and after: only Electronics exceeds the $65,000 target](images/hero-target-before-after.png)
 
 ```bash

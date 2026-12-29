@@ -10,6 +10,12 @@ Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlat
 
 ![Before and after: only Electronics exceeds the $65,000 target](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero-target-before-after.png)
 
+## 0.8 development preview
+
+The 0.8.0rc4 preview shows notebook defaults, the Atelier palette, four decision charts and a visual chart advisor. The examples require 0.8.0rc4 or a compatible later version. The stable PyPI package is still 0.7.0.
+
+[View charts](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html) · [Try the advisor preview](https://farinamfoghi.github.io/farinam-lab-docs/hint-v080.html) · [Read the guide](docs/guides/v080-preview.md) · [View the notebook](examples/v080.ipynb)
+
 ## Install
 
 ```bash

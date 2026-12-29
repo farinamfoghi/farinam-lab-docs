@@ -48,3 +48,8 @@ Named-column axes-level Seaborn boxplots on linear metric scales get verified st
 | Outlier registration | Named source Seaborn axes-level boxplot with linear metric scale and verified statistics | One registry row per observation; no data deletion or cleaning; command path without widgets. |
 
 [Worked examples and troubleshooting](guides/analysis-workflows.md).
+
+
+## 0.8 development preview
+
+See [the candidate guide](guides/v080-preview.md) for verified scope, input constraints and remaining limitations. The existing stable support table is retained until final release.

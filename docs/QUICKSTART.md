@@ -1,5 +1,7 @@
 # Quickstart
 
+> 0.8 is a **development preview**. [Notebook-wide setup, private palettes and decision charts](guides/v080-preview.md).
+
 > **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
 
 
