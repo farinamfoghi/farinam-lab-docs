@@ -42,7 +42,7 @@ ax.fl.setup()  # returns the original Axes, not a wrapped chart
 | `font`, `font_size` | installed family name, e.g. `"Arial"`; `font_size=10` | Local typography; automatic installed-family discovery and glyph fallback with DejaVu Sans. |
 | `rtl` | `"auto"`, `True`, `False` | Persian/Arabic reshaping where the optional RTL dependencies are installed. |
 | `stats` | `True` | Scatter correlation/regression or supported, verified group tests. |
-| `pct`, `pct_change`, `diff` | `True` | Nonnegative rendered shares, focused line start/end change, paired hue differences in supported charts. |
+| `pct`, `pct_change`, `diff` | `True` | Nonnegative rendered shares, line changes for up to four series or the leading eligible series, differences for complete hue pairs in supported charts. |
 | `sort` | `True`, `"asc"`, `"desc"` | Reorder simple bars without changing their values; omit unused categorical levels. |
 | `mask_upper`, `mask_lower`, `hide_diagonal` | Boolean (default False) | Compose with existing masks; hide cells and owned labels. |
 | `correlation` | `"auto"`, True, False | Recognize, force or disable correlation defaults. |
@@ -51,7 +51,7 @@ ax.fl.setup()  # returns the original Axes, not a wrapped chart
 | `highlight` | Boolean (default False) | Emphasize selected annotations. |
 | `hue_include`, `hue_exclude` | Group name or list/tuple of names | Retain/exclude identifiable categorical hue groups. |
 | `top_hue`, `bottom_hue`, `hue_rank_by` | Positive integer or None; mean/sum/count/median | Rank source hue groups by explicit or recoverable metric. |
-| `rank_scope` | global / within_hue / within_x | Ranking buckets for bars and labels. |
+| `rank_scope` | auto / global / within_hue / within_x | Auto ranks grouped bars within each category. [Examples](../RELEASE_0.8.3.md) |
 | `dataset_id`, `id_col` | Stable dataset name; source ID column | Stable row identity for verified outlier review. |
 | `outliers`, `outlier_rows` | add/view/registry/summary/None; zero-based list or tuple | Direct outlier actions; add silently; optional subset of chart outlier table. |
 | `outlier_actions` | False or True | Opt-in widget actions only; not required. |

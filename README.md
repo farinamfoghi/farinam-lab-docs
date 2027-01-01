@@ -10,6 +10,22 @@ Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlat
 
 ![Before and after: only Electronics exceeds the $65,000 target](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero-target-before-after.png)
 
+## New in 0.8.3
+
+The package lists 17 common functions in completion menus. Existing named imports such as `from farinam_lab import add_refline` still work. Wildcard imports now include only those 17 names. Editors can read the bundled signatures without importing plotting libraries.
+
+Use `fl.hint("grid", lang="fa")` for the Persian layout guide. For a dashboard in one notebook cell, pass `ax=fl.at(1, 1)` and `ax=fl.at(1, 2)`. Pareto and dumbbell charts now accept the same theme, palette, source and interactive settings as waterfall charts.
+
+On grouped bars, missing groups leave no empty slots under automatic dodging. Differences compare only complete pairs. On horizontal bars, `horiz_line="mean"` or `"median"` uses the numeric x-axis. Facet rankings apply to each panel independently. Bullet charts show attainment only for positive targets.
+
+For multi-series lines, `pct_change=True` shows up to four series. With more than four, it follows the series with the greatest final value among those with a defined change. Use `line_color={"Sales": "blue"}` to choose a series explicitly.
+
+After a grouped bar chart, use `fl.setup(top=5, sort="asc")` to choose the five largest values **per category**, then arrange those five from lowest to highest. This works in both orientations. Groups with fewer observations retain only their actual bars. Use `bottom` for the smallest values or `rank_scope="global"` to select across the whole chart. Explicit `within_x` and `within_hue` still work. With automatic sizing the canvas adapts to the number of bars. Use `max_labels` to cap the number of values or `show_marker=False` to hide them.
+
+Very dense vertical charts may scroll horizontally to keep neighboring labels readable. For a long list, put the numerical measure on the x-axis to read the values down the page.
+
+[Try ranked bars](docs/RELEASE_0.8.3.md) · [Download the notebook](examples/v083.ipynb)
+
 ## New in 0.8.2
 
 Use `ax=fl.at(row, column)` to put Seaborn plots and waterfall, funnel, bullet or control charts in the same notebook grid. Set each panel title with `ax.set(title=...)`. To compare vertical values on the same scale, finish the cell with `fl.setup(y_lim=(0, 130))`. Choose a limit that covers your data. Use `x_lim` for horizontal bars.
@@ -22,20 +38,20 @@ After a grouped bar chart, add `fl.setup(top=5, rank_scope="within_x", sort="des
 
 Place two plots side by side with `ax=fl.at(1, 1)` and `ax=fl.at(1, 2)` in one notebook cell. For a dashboard you can edit later, start with `g = fl.grid()` and add panels as you need them. Each new position expands the grid.
 
-[Run the grid notebook](examples/v081.ipynb) · [See what changed](docs/RELEASE_0.8.2.md) · [Browse the chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html)
+[Run the grid notebook](examples/v081.ipynb) · [See what changed](docs/RELEASE_0.8.3.md) · [Browse the chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html)
 
 For chart selection, try `fl.hint(df)`. The [decision chart notebook](examples/v080.ipynb) shows how to compare actuals with targets, explain changes and track conversion. The [chart guide](docs/guides/v080-preview.md) covers palettes and local settings.
 
 ## Install
 
 ```bash
-pip install -U farinam-lab==0.8.2
+pip install -U farinam-lab==0.8.3
 ```
 
 For optional Plotly interactivity, statistical overlays and Persian/Arabic text shaping:
 
 ```bash
-pip install -U "farinam-lab[plotly,stats,rtl]==0.8.2"
+pip install -U "farinam-lab[plotly,stats,rtl]==0.8.3"
 ```
 
 ## Quickstart

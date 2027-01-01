@@ -2,7 +2,7 @@
 
 Start with `fl.hint(df)` if you are deciding which chart fits your data. Use `fl.setup()` in a separate cell to reuse a theme and palette. To change only the current chart, place `fl.setup()` after the plotting call in that cell.
 
-[Chart gallery](../chart-catalog-v080.html) · [Advisor demo](../hint-v080.html) · [Decision charts notebook](../downloads/v080.ipynb) · [Grids notebook](../downloads/v082.ipynb) · [Install 0.8.2](../RELEASE_0.8.2.md)
+[Chart gallery](../chart-catalog-v080.html) · [Advisor demo](../hint-v080.html) · [Decision charts notebook](../downloads/v080.ipynb) · [Grids notebook](../downloads/v082.ipynb) · [Install 0.8.3](../RELEASE_0.8.3.md)
 
 ![Atelier in light mode](../images/v080/palette-atelier-light.png)
 

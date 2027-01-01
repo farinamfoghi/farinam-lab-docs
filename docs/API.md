@@ -2,6 +2,12 @@
 
 Native accessor, grid, session and analysis functions. For chart-specific semantics see [Native accessor](reference/native-accessor.md); the complete generated [function reference](reference/functions.md) covers compatibility functions too. Examples below use the synthetic dataset from [Quickstart](QUICKSTART.md). Parameter fragments are illustrative, not intended to combine all options in a single call.
 
+## Notebook setup
+
+`fl.setup(*, palette, theme, preset, accent_bar, title, source, unit, sort, top, interactive, bar_color, horiz_line, vert_line, show_marker, legend, auto, profile, reset, **options)`
+
+All arguments are optional. A settings-only cell sets notebook defaults. After plotting, use the same call in that cell for the current figure. See [grouped rankings and import compatibility](RELEASE_0.8.3.md). For Persian help, use `fl.hint("grid", lang="fa")`.
+
 ## ChartAccessor.setup
 
 | Parameter | Default | Example | Contract |
@@ -50,9 +56,9 @@ Native accessor, grid, session and analysis functions. For chart-specific semant
 | `rtl` | `'auto'` | `rtl=True` | Enable Persian/Arabic shaping; auto supported with optional extras. |
 | `stats` | `False` | `stats=True` | Correlation, regression, or supported source-aware group tests. |
 | `pct` | `False` | `pct=True` | Rendered shares for compatible nonnegative values. |
-| `pct_change` | `False` | `pct_change=True` | Start/end change, one series or explicit focus. |
-| `diff` | `False` | `diff=True` | Difference between displayed group estimates; not paired raw-data inference. |
-| `sort` | `None` | `sort="desc"` | Sort simple bars by value. Asc/desc/True. |
+| `pct_change` | `False` | `pct_change=True` | Start/end change for up to four lines, the leading eligible series or an explicit selection. |
+| `diff` | `False` | `diff=True` | Difference between two displayed estimates. Incomplete pairs have no delta. |
+| `sort` | `None` | `sort="desc"` | Sort selected bars by displayed value. Use asc, desc or True. |
 | `mask_upper` | `False` | `mask_upper=True` | Mask upper triangle (cells and owned labels). |
 | `mask_lower` | `False` | `mask_lower=True` | Mask lower triangle. |
 | `hide_diagonal` | `False` | `hide_diagonal=True` | Mask diagonal too. |
@@ -72,7 +78,7 @@ Native accessor, grid, session and analysis functions. For chart-specific semant
 | `top_hue` | `None` | `top_hue=2` | Highest N hue groups. |
 | `bottom_hue` | `None` | `bottom_hue=1` | Lowest N hue groups. |
 | `hue_rank_by` | `None` | `hue_rank_by="sum"` | Source mean/sum/count/median; None only when estimator inference is safe. |
-| `rank_scope` | `"global"` | `rank_scope="within_hue"` | global/within_hue/within_x buckets for category and label ranking. |
+| `rank_scope` | `"auto"` | `rank_scope="global"` | Auto ranks grouped bars per category. Explicit scopes include global, within_hue and within_x. |
 | `show_n` | `'auto'` | `show_n=True` | Display verified observation counts where supported. |
 | `data` | `None` | `data=df` | Bind actual source data to the plotted geometry. |
 | `id_col` | `None` | `id_col="id"` | Source row identifier, when matching source is provided. |
@@ -172,13 +178,13 @@ Pandas Styler; caption, numeric format mapping fmt, bar_cols and hide_index.
 
 ### `fl.dumbbell`
 
-`fl.dumbbell(data: pandas.core.frame.DataFrame, y: str, left: str, right: str, *, sort: bool = True, focus=None, unit: str | None = None, title: str | bool = 'auto', ax=None)`
+`fl.dumbbell(data: pandas.core.frame.DataFrame, y: str, left: str, right: str, *, sort: bool = True, focus=None, unit: str | None = None, title: str | bool = 'auto', source=None, theme=None, palette=None, interactive=None, ax=None)`
 
 Compare one pair per category; y/left/right source columns, sort/focus/unit/title/ax.
 
 ### `fl.pareto`
 
-`fl.pareto(data: pandas.core.frame.DataFrame, x: str, y: str | None = None, *, top: int = 10, focus=None, unit: str | None = None, title: str | bool = 'auto', ax=None)`
+`fl.pareto(data: pandas.core.frame.DataFrame, x: str, y: str | None = None, *, top: int = 10, focus=None, unit: str | None = None, title: str | bool = 'auto', source=None, theme=None, palette=None, interactive=None, ax=None)`
 
 Rank count or sum by x; optional y metric, top, focus, unit, title and ax.
 
@@ -246,8 +252,8 @@ Use `help(farinam_lab.function_name)` for exact current signatures and docstring
 | `reset()` / `with style(theme="light"):` | Restore baseline / temporary reversible theme |
 | `show(data, x=None, y=None, hue=None, **options)` | dtype-driven plot; a feature list or no axes creates a bounded grid |
 | `polish(ax_or_fig, kind=None, **options)` | Enhance supported native artists; does not reconstruct missing source data |
-| `dumbbell(data, y, left, right, sort=True, focus=None, unit=None, title="auto")` | One observed pair per distinct category |
-| `pareto(data, x, y=None, top=10, focus=None, unit=None, title="auto")` | Count/sum nonnegative values and cumulative share |
+| `dumbbell(data, y, left, right, sort=True, focus=None, unit=None, title="auto", source=None, theme=None, palette=None, interactive=None, ax=None)` | One observed pair per distinct category |
+| `pareto(data, x, y=None, top=10, focus=None, unit=None, title="auto", source=None, theme=None, palette=None, interactive=None, ax=None)` | Count/sum nonnegative values and cumulative share |
 | `insights(ax_or_fig)` | Verified marks, statistics, comparison data; `.to_dict()` / `.to_markdown()` |
 | `save(fig, path, preset=None, theme="current", dpi=None)` | Temporarily adjust size/theme for export, then restore |
 

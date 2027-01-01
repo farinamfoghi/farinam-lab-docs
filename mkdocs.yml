@@ -183,6 +183,7 @@ nav:
 - Project:
   - Official identity and attribution: BRAND.md
   - Software license: SOFTWARE-LICENSE.md
+  - Release 0.8.3: RELEASE_0.8.3.md
   - Release 0.8.2: RELEASE_0.8.2.md
   - Release 0.8.1: RELEASE_0.8.1.md
   - Chart changes in the 0.8 series: RELEASE_0.8.0.md
