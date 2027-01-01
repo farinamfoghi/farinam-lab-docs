@@ -3,7 +3,7 @@
 > **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
 
 
-Each example changes or isolates one Farinam Lab argument or supported input form. Every PNG is produced from that exact cell on v0.4.2. For tabular/text results the image is the actual returned data or printed value; Plotly and Styler examples use their own browser renderer. Run the practice-data cell first. Examples are independent: reset session and layout options between cells when needed.
+Each example changes or isolates one Farinam Lab argument or supported input form. The original examples use 0.4.2. The two examples for `fl.at` use 0.8.1. For tabular/text results the image is the actual returned data or printed value; Plotly and Styler examples use their own browser renderer. Run the practice-data cell first. Examples are independent: reset session and layout options between cells when needed.
 
 Coverage includes public helper signatures, their Farinam-specific named modes and accepted meaningful input forms. Arbitrary numeric values, color names and format strings are represented by examples, not an infinite enumeration. Native **kwargs forwarded to Seaborn/Matplotlib/Plotly follow those libraries' APIs; the core tutorial already teaches Farinam's chart-control options.
 
@@ -45,7 +45,7 @@ df.head()
 
 ## Function index
 
-[style_table](#style_table) · [dumbbell](#dumbbell) · [pareto](#pareto) · [flag_outliers](#flag_outliers) · [profile_data](#profile_data) · [boxplot_report](#boxplot_report) · [get_boxplot_report](#get_boxplot_report) · [BoxplotReport](#boxplotreport) · [important_points](#important_points) · [Point](#point) · [Mark](#mark) · [format_number](#format_number) · [human_fmt](#human_fmt) · [PALETTE](#palette) · [label_bars](#label_bars) · [style_ax](#style_ax) · [add_refline](#add_refline) · [annotate](#annotate) · [get_marks](#get_marks) · [get_chart_report](#get_chart_report) · [insights](#insights) · [InsightReport](#insightreport) · [configure_layout](#configure_layout) · [LayoutPolicy](#layoutpolicy) · [get_layout_policy](#get_layout_policy) · [reset_layout_policy](#reset_layout_policy) · [content_size](#content_size) · [make_grid](#make_grid) · [share_legend](#share_legend) · [clean_pairplot](#clean_pairplot) · [show](#show) · [polish](#polish) · [use](#use) · [style](#style) · [setup_notebook](#setup_notebook) · [reset](#reset) · [reset_notebook](#reset_notebook) · [grid](#grid) · [save](#save) · [mark_plotly](#mark_plotly) · [get_plotly_report](#get_plotly_report)
+[fl.at](#flat) · [style_table](#style_table) · [dumbbell](#dumbbell) · [pareto](#pareto) · [flag_outliers](#flag_outliers) · [profile_data](#profile_data) · [boxplot_report](#boxplot_report) · [get_boxplot_report](#get_boxplot_report) · [BoxplotReport](#boxplotreport) · [important_points](#important_points) · [Point](#point) · [Mark](#mark) · [format_number](#format_number) · [human_fmt](#human_fmt) · [PALETTE](#palette) · [label_bars](#label_bars) · [style_ax](#style_ax) · [add_refline](#add_refline) · [annotate](#annotate) · [get_marks](#get_marks) · [get_chart_report](#get_chart_report) · [insights](#insights) · [InsightReport](#insightreport) · [configure_layout](#configure_layout) · [LayoutPolicy](#layoutpolicy) · [get_layout_policy](#get_layout_policy) · [reset_layout_policy](#reset_layout_policy) · [content_size](#content_size) · [make_grid](#make_grid) · [share_legend](#share_legend) · [clean_pairplot](#clean_pairplot) · [show](#show) · [polish](#polish) · [use](#use) · [style](#style) · [setup_notebook](#setup_notebook) · [reset](#reset) · [reset_notebook](#reset_notebook) · [grid](#grid) · [save](#save) · [mark_plotly](#mark_plotly) · [get_plotly_report](#get_plotly_report)
 
 <a id="style_table"></a>
 ## `fl.style_table`
@@ -7453,3 +7453,31 @@ fl.get_plotly_report(fig)
 ![Report before marking](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/tutorial/variants/h_get_plotly_report_fig_empty.png)
 
 </details>
+
+## `fl.at`
+
+### Add a row
+
+Count rows and columns from 1. Run both plots in the same cell.
+
+```python
+fl.setup()
+sns.barplot(data=df, x="category", y="revenue", errorbar=None, ax=fl.at(1, 1))
+sns.lineplot(data=trend, x="date", y="sales_k", hue="region", ax=fl.at(2, 1))
+plt.show()
+```
+
+![Add a row](images/tutorial/variants/h_at_row_expand.png)
+
+### Add a column
+
+Count rows and columns from 1. Run both plots in the same cell.
+
+```python
+fl.setup()
+sns.barplot(data=df, x="category", y="revenue", errorbar=None, ax=fl.at(1, 1))
+sns.lineplot(data=trend, x="date", y="sales_k", hue="region", ax=fl.at(1, 2))
+plt.show()
+```
+
+![Add a column](images/tutorial/variants/h_at_col_expand.png)

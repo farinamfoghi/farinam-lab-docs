@@ -45,7 +45,7 @@ nav:
 - Learn:
   - English:
     - Quickstart: QUICKSTART.md
-    - 0.8 development preview: guides/v080-preview.md
+    - Notebook styles and decision charts: guides/v080-preview.md
     - Practical analysis workflows (0.7.0): guides/analysis-workflows.md
     - Visual Step-by-Step Tutorial: TUTORIAL.md
     - Helper Functions (visual): HELPERS.md
@@ -183,7 +183,8 @@ nav:
 - Project:
   - Official identity and attribution: BRAND.md
   - Software license: SOFTWARE-LICENSE.md
-  - 0.8 development notes: RELEASE_0.8.0rc4.md
+  - Release 0.8.1: RELEASE_0.8.1.md
+  - Chart changes in the 0.8 series: RELEASE_0.8.0.md
   - Release 0.7.0: RELEASE_0.7.0.md
   - Release 0.6.0: RELEASE_0.6.0.md
   - Release 0.5.0: RELEASE_0.5.0.md

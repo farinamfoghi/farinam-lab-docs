@@ -50,6 +50,13 @@ Named-column axes-level Seaborn boxplots on linear metric scales get verified st
 [Worked examples and troubleshooting](guides/analysis-workflows.md).
 
 
-## 0.8 development preview
+## Notebook layouts and decision charts in 0.8.1
 
-See [the candidate guide](guides/v080-preview.md) for verified scope, input constraints and remaining limitations. The existing stable support table is retained until final release.
+| Task | Use | Limit |
+|---|---|---|
+| Put several charts in one cell | `fl.at(row, col)` | Positions start at 1. The next cell starts a new figure. |
+| Keep a dashboard for editing | `g = fl.grid()` and `g(row, col)` | Explicit dimensions or a named mosaic keep a fixed shape. |
+| Rank one chart | Call `fl.setup(sort=True, top=5)` after plotting in the same notebook cell | With auto-apply enabled, this affects the active figure. A settings-only cell changes notebook defaults. |
+| Choose a decision chart | [Waterfall, funnel, bullet or control](guides/v080-preview.md) | Check stage order, positive targets and the meaning of control limits before interpreting the plot. |
+
+[Worked grid examples and label settings](RELEASE_0.8.1.md)

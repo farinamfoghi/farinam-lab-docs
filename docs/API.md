@@ -118,11 +118,15 @@ plt.show()
 
 ## Grid and session
 
+### `fl.at(row, col)`
+
+Return the Matplotlib Axes at a one-based position in the current cell. Use `ax=fl.at(1, 2)` for the second column. A new notebook cell starts a fresh figure. In a script, call `plt.show()` to finish the layout. [Examples](RELEASE_0.8.1.md)
+
 ### `fl.grid`
 
 `fl.grid(*args, rows=None, cols=None, row=None, col=None, share_x=False, share_y=False, size='auto')`
 
-Build one-based rows/columns or a named mosaic. `fl.grid(2, 2)`, `fl.grid("AB / CC")`, `g(1, 2)`, `g("A")`. Rows/cols (or row/col) set shape; share_x/share_y share scales; size sets inches.
+With no dimensions, `g = fl.grid()` grows whenever you request a new position, keeping the existing Axes. A size tuple sets the initial width and height of a panel in inches. To fix the shape, specify dimensions or a named mosaic. `fl.grid(2, 2)`, `fl.grid("AB / CC")`, `g(1, 2)`, `g("A")`. Rows/cols (or row/col) set shape; share_x/share_y share scales; size sets inches.
 
 ### `g.fl.setup`
 

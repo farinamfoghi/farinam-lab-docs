@@ -1,6 +1,6 @@
 # Quickstart
 
-> 0.8 is a **development preview**. [Notebook-wide setup, private palettes and decision charts](guides/v080-preview.md).
+[Try two plots in one cell](RELEASE_0.8.1.md) or [choose a chart and set a palette](guides/v080-preview.md). Use a fresh kernel after an upgrade.
 
 > **Version 0.7.0:** [0.7.0 hands-on analysis workflows](guides/analysis-workflows.md) — correlation heatmaps, native ranking, hue selection and the no-widget outlier registry.
 
@@ -8,7 +8,7 @@
 Learn the native accessor in six progressively richer steps.
 
 ```bash
-python -m pip install -U "farinam-lab[plotly,stats,rtl]"
+python -m pip install -U "farinam-lab[plotly,stats,rtl]==0.8.1"
 ```
 
 ## 1. Install and draw

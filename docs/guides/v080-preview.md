@@ -1,8 +1,8 @@
-# Farinam Lab 0.8 development preview
+# Choose a chart and set a notebook style
 
-**Preview of 0.8.0rc4.** The current stable release on PyPI is 0.7.0. To run these examples you need 0.8.0rc4 or a compatible later version. You can explore all the charts in your browser without installing anything.
+Start with `fl.hint(df)` if you are deciding which chart fits your data. Use `fl.setup()` in a separate cell to reuse a theme and palette. To change only the current chart, place `fl.setup()` after the plotting call in that cell.
 
-[Gallery](../chart-catalog-v080.html) · [Advisor demo](../hint-v080.html) · [Download the notebook](../downloads/v080.ipynb) · [Changes in rc4](../RELEASE_0.8.0rc4.md)
+[Chart gallery](../chart-catalog-v080.html) · [Advisor demo](../hint-v080.html) · [Decision charts notebook](../downloads/v080.ipynb) · [Grids notebook](../downloads/v081.ipynb) · [Install 0.8.1](../RELEASE_0.8.1.md)
 
 ![Atelier in light mode](../images/v080/palette-atelier-light.png)
 
@@ -196,8 +196,8 @@ fl.hint(df, x="category", y="revenue")
 
 The local English advisor shows original SVG previews, use/avoid guidance, and code using the actual DataFrame column names. It inspects dtypes and a bounded sample; it does not mutate or transmit source data. It returns fewer than four recommendations when the requested combination does not justify more. Clipboard buttons require a frontend that permits HTML clipboard actions; the snippets remain selectable if a frontend strips them. A successful write changes the button to **Copied ✓**. If the browser denies clipboard access, select the code and copy it manually. Histogram previews use adjacent bins, while categorical bars have gaps.
 
-## Interactive and release boundaries
+## Interactive charts and limits
 
 Use `ax.fl.setup(interactive=True)` or `ax.fl.to_plotly()`. In notebook auto-conversion, the static figure closes to prevent double output. An already configured panel is not auto-processed again. A partly configured figure is not auto-converted as a whole. Arbitrary custom geometry, unverified or mixed violin geometry, arbitrary inset axes and unsupported Plotly types are not silently reconstructed.
 
-This preview is tested locally on macOS ARM64/Python 3.13. Cross-platform wheels and the final public release require their own verification. The notebook uses synthetic data.
+Both notebooks use synthetic data. Run each in a fresh kernel to keep settings separate.

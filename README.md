@@ -10,22 +10,24 @@ Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlat
 
 ![Before and after: only Electronics exceeds the $65,000 target](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero-target-before-after.png)
 
-## 0.8 development preview
+## New in 0.8.1
 
-The 0.8.0rc4 preview shows notebook defaults, the Atelier palette, four decision charts and a visual chart advisor. The examples require 0.8.0rc4 or a compatible later version. The stable PyPI package is still 0.7.0.
+Place two plots side by side with `ax=fl.at(1, 1)` and `ax=fl.at(1, 2)` in one notebook cell. For a dashboard you can edit later, start with `g = fl.grid()` and add panels as you need them. Each new position expands the grid.
 
-[View charts](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html) · [Try the advisor preview](https://farinamfoghi.github.io/farinam-lab-docs/hint-v080.html) · [Read the guide](docs/guides/v080-preview.md) · [View the notebook](examples/v080.ipynb)
+[Run the grid notebook](examples/v081.ipynb) · [See the release notes](docs/RELEASE_0.8.1.md) · [Browse the chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html)
+
+For chart selection, try `fl.hint(df)`. The [decision chart notebook](examples/v080.ipynb) shows how to compare actuals with targets, explain changes and track conversion. The [chart guide](docs/guides/v080-preview.md) covers palettes and local settings.
 
 ## Install
 
 ```bash
-pip install -U farinam-lab
+pip install -U farinam-lab==0.8.1
 ```
 
 For optional Plotly interactivity, statistical overlays and Persian/Arabic text shaping:
 
 ```bash
-pip install -U "farinam-lab[plotly,stats,rtl]"
+pip install -U "farinam-lab[plotly,stats,rtl]==0.8.1"
 ```
 
 ## Quickstart
@@ -62,7 +64,7 @@ Use these controls on an appropriate native chart; no replacement plotting API i
 - [Quickstart](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART/) · [Practical workflows](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows/) · [API reference](https://farinamfoghi.github.io/farinam-lab-docs/reference/native-accessor/)
 - [راهنمای فارسی](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART.fa/) · [آموزش عملی فارسی](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows.fa/)
 - [Quickstart notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Analysis workflows (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/analysis-workflows.ipynb) · [Interactive notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
-- [Chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/gallery/) · [Supported charts and limits](https://farinamfoghi.github.io/farinam-lab-docs/CHART_SUPPORT/) · [0.7.0 release notes](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.7.0/) · [Report an issue](https://github.com/farinamfoghi/farinam-lab-docs/issues)
+- [Chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/gallery/) · [Supported charts and limits](https://farinamfoghi.github.io/farinam-lab-docs/CHART_SUPPORT/) · [0.8.1 release notes](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.8.1/) · [Report an issue](https://github.com/farinamfoghi/farinam-lab-docs/issues)
 
 ## License
 
