@@ -2,6 +2,14 @@
 
 [Download the examples](downloads/v082.ipynb) · [Install from PyPI](https://pypi.org/project/farinam-lab/0.8.2/)
 
+## Install or update
+
+```bash
+python -m pip install -U farinam-lab
+```
+
+For interactive charts in a notebook, use `python -m pip install -U "farinam-lab[plotly]"` in the kernel's environment. Restart the kernel after updating.
+
 ## One notebook pattern for axes-based charts
 
 | Scope | How to set it |
