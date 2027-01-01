@@ -25,7 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --only-binary=:all: --no-cache-dir "farinam-lab[plotly]"
+      - run: |
+          python -m pip install --only-binary=:all: --no-cache-dir "farinam-lab[plotly]"
       - run: python -m pip check
       - run: python -I examples/check_grouped_install.py
         env:
