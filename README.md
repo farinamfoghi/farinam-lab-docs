@@ -10,24 +10,32 @@ Keep your plotting code. Call `ax.fl.setup()` to add targets, rankings, correlat
 
 ![Before and after: only Electronics exceeds the $65,000 target](https://raw.githubusercontent.com/farinamfoghi/farinam-lab-docs/main/docs/images/hero-target-before-after.png)
 
-## New in 0.8.1
+## New in 0.8.2
+
+Use `ax=fl.at(row, column)` to put Seaborn plots and waterfall, funnel, bullet or control charts in the same notebook grid. Set each panel title with `ax.set(title=...)`. To compare vertical values on the same scale, finish the cell with `fl.setup(y_lim=(0, 130))`. Choose a limit that covers your data. Use `x_lim` for horizontal bars.
+
+After a grouped bar chart, add `fl.setup(top=5, rank_scope="within_x", sort="desc")` to show the five largest bars in each category, sorted from highest to lowest. The selected bars share the available space.
+
+[Try the grid examples](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.8.2/) · [Download the notebook](https://farinamfoghi.github.io/farinam-lab-docs/downloads/v082.ipynb)
+
+## Grid notebooks
 
 Place two plots side by side with `ax=fl.at(1, 1)` and `ax=fl.at(1, 2)` in one notebook cell. For a dashboard you can edit later, start with `g = fl.grid()` and add panels as you need them. Each new position expands the grid.
 
-[Run the grid notebook](examples/v081.ipynb) · [See the release notes](docs/RELEASE_0.8.1.md) · [Browse the chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html)
+[Run the grid notebook](examples/v081.ipynb) · [See what changed](docs/RELEASE_0.8.2.md) · [Browse the chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/chart-catalog-v080.html)
 
 For chart selection, try `fl.hint(df)`. The [decision chart notebook](examples/v080.ipynb) shows how to compare actuals with targets, explain changes and track conversion. The [chart guide](docs/guides/v080-preview.md) covers palettes and local settings.
 
 ## Install
 
 ```bash
-pip install -U farinam-lab==0.8.1
+pip install -U farinam-lab==0.8.2
 ```
 
 For optional Plotly interactivity, statistical overlays and Persian/Arabic text shaping:
 
 ```bash
-pip install -U "farinam-lab[plotly,stats,rtl]==0.8.1"
+pip install -U "farinam-lab[plotly,stats,rtl]==0.8.2"
 ```
 
 ## Quickstart
@@ -64,7 +72,7 @@ Use these controls on an appropriate native chart; no replacement plotting API i
 - [Quickstart](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART/) · [Practical workflows](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows/) · [API reference](https://farinamfoghi.github.io/farinam-lab-docs/reference/native-accessor/)
 - [راهنمای فارسی](https://farinamfoghi.github.io/farinam-lab-docs/QUICKSTART.fa/) · [آموزش عملی فارسی](https://farinamfoghi.github.io/farinam-lab-docs/guides/analysis-workflows.fa/)
 - [Quickstart notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/quickstart.ipynb) · [Analysis workflows (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/analysis-workflows.ipynb) · [Interactive notebook (Colab)](https://colab.research.google.com/github/farinamfoghi/farinam-lab-docs/blob/main/examples/interactive_demo.ipynb)
-- [Chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/gallery/) · [Supported charts and limits](https://farinamfoghi.github.io/farinam-lab-docs/CHART_SUPPORT/) · [0.8.1 release notes](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.8.1/) · [Report an issue](https://github.com/farinamfoghi/farinam-lab-docs/issues)
+- [Chart gallery](https://farinamfoghi.github.io/farinam-lab-docs/gallery/) · [Supported charts and limits](https://farinamfoghi.github.io/farinam-lab-docs/CHART_SUPPORT/) · [0.8.2 release notes](https://farinamfoghi.github.io/farinam-lab-docs/RELEASE_0.8.2/) · [Report an issue](https://github.com/farinamfoghi/farinam-lab-docs/issues)
 
 ## License
 

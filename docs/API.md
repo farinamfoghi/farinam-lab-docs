@@ -120,7 +120,7 @@ plt.show()
 
 ### `fl.at(row, col)`
 
-Return the Matplotlib Axes at a one-based position in the current cell. Use `ax=fl.at(1, 2)` for the second column. A new notebook cell starts a fresh figure. In a script, call `plt.show()` to finish the layout. [Examples](RELEASE_0.8.1.md)
+Return the Matplotlib Axes at a one-based position in the current cell. Use `ax=fl.at(1, 2)` for the second column. A new notebook cell starts a fresh figure. In a script, call `plt.show()` to finish the layout. [Grid examples](RELEASE_0.8.2.md)
 
 ### `fl.grid`
 
